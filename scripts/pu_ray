@@ -36,6 +36,8 @@ def main(args):
         df = pd.read_csv(args.input, sep=" ", names=["x", "y", "z"])
     elif args.input.endswith(".csv"):
         df = pd.read_csv(args.input, sep=",", names=["x", "y", "z"])
+    elif args.input.endswith(".npy"):
+        df = pd.DataFrame(np.load(args.input)[:, :3], columns=["x", "y", "z"])
 
     if args.real_scanned:
         dists = (df["x"] ** 2 + df["y"] ** 2 + df["z"] ** 2) ** (1 / 2)

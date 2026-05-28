@@ -1,0 +1,275 @@
+#!/usr/bin/env python3
+import argparse
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+import torch
+from torch import nn
+from torch.utils.data import DataLoader, Dataset
+
+from pu_ray.models import PUray
+from pu_ray.utils import RayMarchingLoss
+
+
+def format_seconds(seconds):
+    seconds = max(0, int(seconds))
+    hours, seconds = divmod(seconds, 3600)
+    minutes, seconds = divmod(seconds, 60)
+    if hours:
+        return f"{hours}h {minutes}m {seconds}s"
+    if minutes:
+        return f"{minutes}m {seconds}s"
+    return f"{seconds}s"
+
+
+class QueryCacheDataset(Dataset):
+    def __init__(self, cache_dir):
+        cache_dir = Path(cache_dir)
+        with open(cache_dir / "manifest.json", "r") as f:
+            self.manifest = json.load(f)
+        self.num_samples = int(self.manifest["num_samples"])
+        self.query_vectors = np.load(cache_dir / "query_vectors.npy", mmap_mode="r")
+        self.knn_coords = np.load(cache_dir / "knn_coords.npy", mmap_mode="r")
+        self.labels = np.load(cache_dir / "labels.npy", mmap_mode="r")
+
+    def __len__(self):
+        return self.num_samples
+
+    def __getitem__(self, index):
+        return (
+            np.array(self.query_vectors[index], dtype=np.float32, copy=True),
+            np.array(self.knn_coords[index], dtype=np.float32, copy=True),
+            np.float32(self.labels[index]),
+        )
+
+
+def main(args):
+    torch.cuda.manual_seed(args.seed)
+    torch.manual_seed(args.seed)
+    np.random.seed(args.seed)
+    torch.cuda.empty_cache()
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    print(device)
+
+    os.makedirs("./log", exist_ok=True)
+    os.makedirs("./models", exist_ok=True)
+    if args.verbose:
+        log_target = sys.stdout
+    else:
+        log_target = open(f"./log/{args.log}.log", "w", buffering=1)
+
+    model = nn.DataParallel(PUray(device=device, steps=args.marching_steps)).to(device)
+    print(
+        f"Number of parameters: {sum(p.numel() for p in model.parameters() if p.requires_grad)}",
+        file=log_target,
+    )
+
+    train_dataset = QueryCacheDataset(args.train_cache)
+    val_dataset = QueryCacheDataset(args.val_cache)
+    print(f"Train samples: {len(train_dataset)}", file=log_target)
+    print(f"Val samples: {len(val_dataset)}", file=log_target)
+
+    data_loader = DataLoader(
+        train_dataset,
+        batch_size=args.batch_size,
+        shuffle=True,
+        drop_last=True,
+        num_workers=args.num_workers,
+        pin_memory=True,
+        persistent_workers=args.num_workers > 0,
+    )
+    val_data_loader = DataLoader(
+        val_dataset,
+        batch_size=args.batch_size,
+        shuffle=False,
+        drop_last=False,
+        num_workers=args.num_workers,
+        pin_memory=True,
+        persistent_workers=args.num_workers > 0,
+    )
+
+    loss_function = RayMarchingLoss(
+        device,
+        steps=args.marching_steps,
+        batch_size=args.batch_size,
+        ray_marching_loss=args.ray_marching_loss,
+    ).to(device)
+    optimizer = torch.optim.Adam(model.parameters(), lr=args.lr)
+    scheduler = torch.optim.lr_scheduler.ExponentialLR(
+        optimizer, args.lr_gamma, last_epoch=-1
+    )
+
+    best = np.inf
+    epoch_times = []
+    for epoch in range(args.num_epochs):
+        start_time = time.time()
+        model.train()
+        train_loss = 0.0
+        count = 0
+        errs = []
+
+        for batch_idx, (query, knn_coords, label) in enumerate(data_loader):
+            if args.max_train_batches and batch_idx >= args.max_train_batches:
+                break
+            query = query.double().to(device, non_blocking=True)
+            knn_coords = knn_coords.double().to(device, non_blocking=True)
+            label = label.double().to(device, non_blocking=True)
+
+            (
+                knn_depths,
+                march_steps,
+                cossims,
+                _,
+                cumulative_depth,
+                epsilon,
+            ) = model(knn_coords, query, train=True)
+            output_depth = (cumulative_depth + epsilon).squeeze()
+
+            optimizer.zero_grad()
+            loss = loss_function(
+                knn_depths,
+                march_steps,
+                cossims,
+                epsilon,
+                output_depth,
+                label,
+            )
+            if not torch.isfinite(loss):
+                raise RuntimeError(f"Non-finite training loss at epoch {epoch}, batch {batch_idx}: {loss}")
+            loss.backward()
+            if args.grad_clip > 0:
+                torch.nn.utils.clip_grad_norm_(model.parameters(), args.grad_clip)
+            optimizer.step()
+
+            train_loss += loss.detach().cpu().item() * output_depth.shape[0]
+            errs.append((output_depth.detach().cpu() - label.detach().cpu()).float())
+            count += output_depth.shape[0]
+
+        scheduler.step()
+
+        train_errs = torch.cat(errs, 0)
+        train_mae = torch.mean(torch.absolute(train_errs)).item()
+        train_rmse = torch.sqrt(torch.mean(torch.square(train_errs))).item()
+        print(
+            f"Epoch {epoch}, Loss: {train_loss / count} / MAE: {train_mae} / RMSE: {train_rmse}",
+            file=log_target,
+        )
+
+        model.eval()
+        val_loss = 0.0
+        val_count = 0
+        val_errs = []
+        with torch.no_grad():
+            for batch_idx, (query, knn_coords, label) in enumerate(val_data_loader):
+                if args.max_val_batches and batch_idx >= args.max_val_batches:
+                    break
+                query = query.double().to(device, non_blocking=True)
+                knn_coords = knn_coords.double().to(device, non_blocking=True)
+                label = label.double().to(device, non_blocking=True)
+
+                (
+                    knn_depths,
+                    march_steps,
+                    cossims,
+                    _,
+                    cumulative_depth,
+                    epsilon,
+                ) = model(knn_coords, query, train=True)
+                output_depth = (cumulative_depth + epsilon).squeeze()
+                loss = loss_function(
+                    knn_depths,
+                    march_steps,
+                    cossims,
+                    epsilon,
+                    output_depth,
+                    label,
+                )
+                if not torch.isfinite(loss):
+                    raise RuntimeError(f"Non-finite validation loss at epoch {epoch}, batch {batch_idx}: {loss}")
+                val_loss += loss.detach().cpu().item() * output_depth.shape[0]
+                val_errs.append((output_depth.detach().cpu() - label.detach().cpu()).float())
+                val_count += output_depth.shape[0]
+
+        val_errs = torch.cat(val_errs, 0)
+        val_mae = torch.mean(torch.absolute(val_errs)).item()
+        val_rmse = torch.sqrt(torch.mean(torch.square(val_errs))).item()
+        print(
+            f"Validation Loss: {val_loss / val_count} / MAE: {val_mae} / RMSE: {val_rmse}",
+            file=log_target,
+        )
+
+        epoch_time = time.time() - start_time
+        epoch_times.append(epoch_time)
+        eta = float(np.mean(epoch_times)) * (args.num_epochs - epoch - 1)
+        print(
+            f"Time: {format_seconds(epoch_time)} / ETA: {format_seconds(eta)}",
+            file=log_target,
+        )
+
+        if val_mae < best:
+            best = val_mae
+            print(f"Save model to ./models/{args.log}.pt", file=log_target)
+            torch.save(model.state_dict(), f"./models/{args.log}.pt")
+
+        last_checkpoint_path = f"./models/{args.log}_last_model.pth"
+        last_state_dict_path = f"./models/{args.log}_last_model.pt"
+        torch.save(
+            {
+                "epoch": epoch,
+                "model_state_dict": model.state_dict(),
+                "optimizer_state_dict": optimizer.state_dict(),
+                "scheduler_state_dict": scheduler.state_dict(),
+                "best_mae": best,
+                "val_mae": val_mae,
+                "val_rmse": val_rmse,
+                "args": vars(args),
+            },
+            last_checkpoint_path,
+        )
+        torch.save(model.state_dict(), last_state_dict_path)
+        print(f"Save last checkpoint to {last_checkpoint_path}", file=log_target)
+        print(f"Save last model state_dict to {last_state_dict_path}", file=log_target)
+        if args.epoch_checkpoint_every and (epoch + 1) % args.epoch_checkpoint_every == 0:
+            epoch_checkpoint_path = f"./models/{args.log}_epoch_{epoch + 1:04d}.pth"
+            torch.save(
+                {
+                    "epoch": epoch,
+                    "model_state_dict": model.state_dict(),
+                    "optimizer_state_dict": optimizer.state_dict(),
+                    "scheduler_state_dict": scheduler.state_dict(),
+                    "best_mae": best,
+                    "val_mae": val_mae,
+                    "val_rmse": val_rmse,
+                    "args": vars(args),
+                },
+                epoch_checkpoint_path,
+            )
+            print(f"Save epoch checkpoint to {epoch_checkpoint_path}", file=log_target)
+        log_target.flush()
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--train-cache", required=True)
+    parser.add_argument("--val-cache", required=True)
+    parser.add_argument("--log", default="query_cache")
+    parser.add_argument("--patch-k", type=int, default=16)
+    parser.add_argument("--marching-steps", type=int, default=6)
+    parser.add_argument("--batch-size", type=int, default=4096)
+    parser.add_argument("--num-workers", type=int, default=4)
+    parser.add_argument("--num-epochs", type=int, default=40)
+    parser.add_argument("--ray-marching-loss", type=float, default=0.1)
+    parser.add_argument("--lr", type=float, default=5e-3)
+    parser.add_argument("--lr-gamma", type=float, default=0.99)
+    parser.add_argument("--grad-clip", type=float, default=1.0)
+    parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--max-train-batches", type=int)
+    parser.add_argument("--max-val-batches", type=int)
+    parser.add_argument("--epoch-checkpoint-every", type=int, default=0)
+    parser.add_argument("--verbose", action="store_true")
+    main(parser.parse_args())

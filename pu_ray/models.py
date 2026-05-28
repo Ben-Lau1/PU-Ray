@@ -140,7 +140,9 @@ class PUray(nn.Module):
         """
         march_knn_coords = knn_coords - output_coords.unsqueeze(1)
         march_knn_depths = torch.norm(march_knn_coords, dim=2)
-        march_knn_vectors = march_knn_coords / torch.unsqueeze(march_knn_depths, dim=-1)
+        march_knn_vectors = march_knn_coords / torch.unsqueeze(
+            torch.clamp(march_knn_depths, min=1e-8), dim=-1
+        )
 
         return march_knn_vectors, march_knn_depths
 
@@ -178,7 +180,7 @@ class PUray(nn.Module):
         march_step = march_step.unsqueeze(-1)
 
         # Tangent vector
-        tangent_vector = implicit_coords / march_step
+        tangent_vector = implicit_coords / torch.clamp(march_step, min=1e-8)
 
         # Update op
         output_coords = op_coords + query * march_step
@@ -198,7 +200,7 @@ class PUray(nn.Module):
 
     def forward(self, knn_coords, query, train=False, return_implicit_points=False):
         KNN_depths = knn_coords.norm(dim=-1)
-        KNN_vectors = knn_coords / KNN_depths.unsqueeze(-1)
+        KNN_vectors = knn_coords / torch.clamp(KNN_depths, min=1e-8).unsqueeze(-1)
 
         # Feature extraction
         feats = self.feat_mlp(knn_coords)

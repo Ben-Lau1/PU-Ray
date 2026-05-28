@@ -1,0 +1,317 @@
+#!/usr/bin/env python3
+import argparse
+import json
+import math
+import os
+import random
+import time
+from concurrent.futures import ProcessPoolExecutor, as_completed
+from pathlib import Path
+
+import numpy as np
+import torch
+from numpy.lib.format import open_memmap
+
+from pu_ray.utils import (
+    KNN,
+    farthest_point_sampling,
+    generate_op,
+    random_rotation,
+    read_point_cloud_file,
+)
+
+
+def format_seconds(seconds):
+    seconds = max(0, int(seconds))
+    hours, seconds = divmod(seconds, 3600)
+    minutes, seconds = divmod(seconds, 60)
+    if hours:
+        return f"{hours}h {minutes}m {seconds}s"
+    if minutes:
+        return f"{minutes}m {seconds}s"
+    return f"{seconds}s"
+
+
+def init_worker(num_threads):
+    torch.set_num_threads(num_threads)
+    os.environ["OMP_NUM_THREADS"] = str(num_threads)
+    os.environ["MKL_NUM_THREADS"] = str(num_threads)
+
+
+def process_file(task):
+    (
+        index,
+        filename,
+        input_dir,
+        query_dir,
+        queries_per_cloud,
+        patch_k,
+        num_op,
+        seed,
+    ) = task
+
+    local_seed = seed + index * 1009
+    torch.manual_seed(local_seed)
+    np.random.seed(local_seed % (2**32 - 1))
+    random.seed(local_seed)
+
+    input_path = Path(input_dir) / filename
+    query_path = Path(query_dir) / filename
+    start = time.time()
+
+    input_df = read_point_cloud_file(input_path)
+    query_df = read_point_cloud_file(
+        query_path,
+        nrows=queries_per_cloud,
+        seed=local_seed,
+        shuffle=True,
+    )
+
+    if len(input_df) < patch_k:
+        raise ValueError(f"{filename}: input has only {len(input_df)} points")
+    if len(query_df) == 0:
+        raise ValueError(f"{filename}: no query points")
+
+    input_pc = (
+        torch.tensor(input_df.sample(frac=1, random_state=local_seed).values)
+        .double()
+        .to("cpu")
+    )
+    query_pc = torch.tensor(query_df.values).double().to("cpu")
+
+    op = (
+        generate_op(
+            farthest_point_sampling(input_df, num_op),
+            input_df,
+            "cpu",
+            k=patch_k,
+            calculate_mean=False,
+            perturb=False,
+        )
+        .double()
+        .to("cpu")
+    )
+
+    op_xyz, _ = KNN(op, query_pc, 1, include_nearest=True)
+    op_xyz = op_xyz.squeeze()
+    knn_coords, _ = KNN(input_pc, query_pc, patch_k, include_nearest=True)
+
+    if op_xyz.ndim == 1:
+        op_xyz = op_xyz.unsqueeze(0)
+    if knn_coords.ndim == 2:
+        knn_coords = knn_coords.unsqueeze(0)
+
+    knn_coords -= op_xyz.unsqueeze(1)
+    knn_depths = torch.norm(knn_coords, dim=-1, keepdim=True)
+    query_pc -= op_xyz
+
+    labels = torch.norm(query_pc, dim=1)
+    valid = labels > 1e-12
+    if not torch.all(valid):
+        labels = labels[valid]
+        query_pc = query_pc[valid]
+        knn_coords = knn_coords[valid]
+        knn_depths = knn_depths[valid]
+    if len(labels) == 0:
+        raise ValueError(f"{filename}: all query labels are zero")
+
+    scaling_factor = knn_depths.max(1, keepdims=True).values
+    query_vectors = query_pc / labels.unsqueeze(1)
+    knn_coords = knn_coords / scaling_factor
+
+    rotation_matrices = (
+        torch.cat([random_rotation() for _ in range(len(labels))], 0)
+        .double()
+        .to("cpu")
+    )
+    query_vectors = (query_vectors.unsqueeze(1) @ rotation_matrices).squeeze()
+    knn_coords = knn_coords @ rotation_matrices
+    labels = labels / scaling_factor.squeeze()
+
+    finite = (
+        torch.isfinite(query_vectors).all(dim=1)
+        & torch.isfinite(knn_coords).flatten(1).all(dim=1)
+        & torch.isfinite(labels)
+    )
+    query_vectors = query_vectors[finite]
+    knn_coords = knn_coords[finite]
+    labels = labels[finite]
+    if len(labels) == 0:
+        raise ValueError(f"{filename}: no finite samples")
+
+    return {
+        "filename": filename,
+        "num_samples": int(len(labels)),
+        "query_vectors": query_vectors.numpy().astype(np.float32, copy=False),
+        "knn_coords": knn_coords.numpy().astype(np.float32, copy=False),
+        "labels": labels.numpy().astype(np.float32, copy=False),
+        "seconds": time.time() - start,
+        "input_points": int(len(input_df)),
+        "query_points": int(len(query_df)),
+    }
+
+
+def load_filenames(input_dir, list_file, seed, num_clouds):
+    if list_file:
+        names = []
+        with open(list_file, "r") as f:
+            for line in f:
+                item = line.strip()
+                if not item:
+                    continue
+                if not item.endswith(".npy"):
+                    item = f"{item}.npy"
+                names.append(item)
+    else:
+        names = [p.name for p in Path(input_dir).glob("*.npy")]
+
+    names = [name for name in names if (Path(input_dir) / name).exists()]
+    rng = random.Random(seed)
+    rng.shuffle(names)
+    if num_clouds is not None:
+        names = names[:num_clouds]
+    return names
+
+
+def main(args):
+    output_dir = Path(args.output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    filenames = load_filenames(args.input_dir, args.list_file, args.seed, args.num_clouds)
+    if not filenames:
+        raise RuntimeError("No input files found")
+
+    max_samples = len(filenames) * args.queries_per_cloud
+    qv_path = output_dir / "query_vectors.npy"
+    knn_path = output_dir / "knn_coords.npy"
+    label_path = output_dir / "labels.npy"
+
+    if args.overwrite:
+        for path in [qv_path, knn_path, label_path, output_dir / "manifest.json"]:
+            if path.exists():
+                path.unlink()
+
+    if (output_dir / "manifest.json").exists() and not args.overwrite:
+        raise RuntimeError(f"{output_dir} already has a manifest; use --overwrite")
+
+    query_vectors = open_memmap(qv_path, mode="w+", dtype=np.float32, shape=(max_samples, 3))
+    knn_coords = open_memmap(
+        knn_path,
+        mode="w+",
+        dtype=np.float32,
+        shape=(max_samples, args.patch_k, 3),
+    )
+    labels = open_memmap(label_path, mode="w+", dtype=np.float32, shape=(max_samples,))
+
+    with open(output_dir / "files.txt", "w") as f:
+        for name in filenames:
+            f.write(f"{name}\n")
+
+    tasks = [
+        (
+            idx,
+            name,
+            args.input_dir,
+            args.query_dir,
+            args.queries_per_cloud,
+            args.patch_k,
+            args.num_op,
+            args.seed,
+        )
+        for idx, name in enumerate(filenames)
+    ]
+
+    failures = []
+    cursor = 0
+    completed = 0
+    start = time.time()
+    last_report = start
+
+    print(
+        f"Building cache: {len(filenames)} clouds x {args.queries_per_cloud} queries "
+        f"(max {max_samples} samples) -> {output_dir}",
+        flush=True,
+    )
+
+    with ProcessPoolExecutor(
+        max_workers=args.workers,
+        initializer=init_worker,
+        initargs=(args.worker_threads,),
+    ) as executor:
+        futures = [executor.submit(process_file, task) for task in tasks]
+        for future in as_completed(futures):
+            completed += 1
+            try:
+                result = future.result()
+            except Exception as exc:
+                failures.append(str(exc))
+                result = None
+
+            if result is not None:
+                n = result["num_samples"]
+                query_vectors[cursor : cursor + n] = result["query_vectors"]
+                knn_coords[cursor : cursor + n] = result["knn_coords"]
+                labels[cursor : cursor + n] = result["labels"]
+                cursor += n
+
+            now = time.time()
+            if completed == len(filenames) or completed % args.report_every == 0 or now - last_report > 60:
+                elapsed = now - start
+                rate = completed / elapsed if elapsed > 0 else 0.0
+                remaining = (len(filenames) - completed) / rate if rate > 0 else math.inf
+                print(
+                    f"progress {completed}/{len(filenames)} "
+                    f"samples={cursor} failures={len(failures)} "
+                    f"rate={rate:.2f} clouds/s eta={format_seconds(remaining)}",
+                    flush=True,
+                )
+                last_report = now
+
+    query_vectors.flush()
+    knn_coords.flush()
+    labels.flush()
+
+    manifest = {
+        "num_samples": cursor,
+        "max_samples": max_samples,
+        "num_clouds_requested": args.num_clouds,
+        "num_clouds_processed": completed - len(failures),
+        "num_files": len(filenames),
+        "queries_per_cloud": args.queries_per_cloud,
+        "patch_k": args.patch_k,
+        "num_op": args.num_op,
+        "seed": args.seed,
+        "input_dir": args.input_dir,
+        "query_dir": args.query_dir,
+        "failures": failures[:100],
+        "num_failures": len(failures),
+        "seconds": time.time() - start,
+    }
+    with open(output_dir / "manifest.json", "w") as f:
+        json.dump(manifest, f, indent=2)
+
+    print(
+        f"Done: samples={cursor}, failures={len(failures)}, "
+        f"time={format_seconds(time.time() - start)}",
+        flush=True,
+    )
+    if failures:
+        raise RuntimeError(f"Finished with {len(failures)} failures; see manifest.json")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--input-dir", required=True)
+    parser.add_argument("--query-dir", required=True)
+    parser.add_argument("--output-dir", required=True)
+    parser.add_argument("--list-file")
+    parser.add_argument("--num-clouds", type=int)
+    parser.add_argument("--queries-per-cloud", type=int, default=96)
+    parser.add_argument("--patch-k", type=int, default=16)
+    parser.add_argument("--num-op", type=int, default=128)
+    parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--worker-threads", type=int, default=1)
+    parser.add_argument("--report-every", type=int, default=100)
+    parser.add_argument("--overwrite", action="store_true")
+    main(parser.parse_args())

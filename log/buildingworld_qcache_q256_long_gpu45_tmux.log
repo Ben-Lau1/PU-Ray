@@ -1,0 +1,250 @@
+START Thu May 28 02:43:22 CST 2026
+/home/qinghe/.codex/worktrees/315c/PU-Ray/venv/lib/python3.10/site-packages/torch/cuda/__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+Building cache: 58140 clouds x 256 queries (max 14883840 samples) -> /mnt/datasets/BuildingWorld_Backup/PU-Ray_generated/BuildingWorld_Calgary_QueryCache_128_512_q256_full/train
+progress 298/58140 samples=76288 failures=0 rate=4.96 clouds/s eta=3h 14m 24s
+progress 500/58140 samples=128000 failures=0 rate=4.98 clouds/s eta=3h 12m 58s
+progress 805/58140 samples=206080 failures=0 rate=5.00 clouds/s eta=3h 11m 7s
+progress 1000/58140 samples=256000 failures=0 rate=4.99 clouds/s eta=3h 10m 57s
+progress 1287/58140 samples=329472 failures=0 rate=4.94 clouds/s eta=3h 11m 56s
+progress 1500/58140 samples=384000 failures=0 rate=4.93 clouds/s eta=3h 11m 39s
+progress 1786/58140 samples=457216 failures=0 rate=4.90 clouds/s eta=3h 11m 44s
+progress 2000/58140 samples=512000 failures=0 rate=4.87 clouds/s eta=3h 12m 0s
+progress 2284/58140 samples=584704 failures=0 rate=4.85 clouds/s eta=3h 11m 50s
+progress 2500/58140 samples=640000 failures=0 rate=4.84 clouds/s eta=3h 11m 30s
+progress 2779/58140 samples=711424 failures=0 rate=4.82 clouds/s eta=3h 11m 21s
+progress 3000/58140 samples=768000 failures=0 rate=4.82 clouds/s eta=3h 10m 37s
+progress 3288/58140 samples=841728 failures=0 rate=4.82 clouds/s eta=3h 9m 47s
+progress 3500/58140 samples=896000 failures=0 rate=4.82 clouds/s eta=3h 9m 3s
+progress 3785/58140 samples=968960 failures=0 rate=4.81 clouds/s eta=3h 8m 20s
+progress 4000/58140 samples=1024000 failures=0 rate=4.81 clouds/s eta=3h 7m 43s
+progress 4288/58140 samples=1097728 failures=0 rate=4.80 clouds/s eta=3h 6m 47s
+progress 4500/58140 samples=1152000 failures=0 rate=4.80 clouds/s eta=3h 6m 7s
+progress 4784/58140 samples=1224704 failures=0 rate=4.80 clouds/s eta=3h 5m 22s
+progress 5000/58140 samples=1280000 failures=0 rate=4.80 clouds/s eta=3h 4m 39s
+progress 5280/58140 samples=1351680 failures=0 rate=4.79 clouds/s eta=3h 3m 57s
+progress 5500/58140 samples=1408000 failures=0 rate=4.78 clouds/s eta=3h 3m 30s
+progress 5777/58140 samples=1478912 failures=0 rate=4.77 clouds/s eta=3h 2m 52s
+progress 6000/58140 samples=1536000 failures=0 rate=4.77 clouds/s eta=3h 2m 14s
+progress 6277/58140 samples=1606912 failures=0 rate=4.76 clouds/s eta=3h 1m 41s
+progress 6500/58140 samples=1664000 failures=0 rate=4.75 clouds/s eta=3h 1m 11s
+progress 6771/58140 samples=1733376 failures=0 rate=4.74 clouds/s eta=3h 0m 41s
+progress 7000/58140 samples=1792000 failures=0 rate=4.73 clouds/s eta=3h 0m 1s
+progress 7282/58140 samples=1864192 failures=0 rate=4.73 clouds/s eta=2h 59m 8s
+progress 7500/58140 samples=1920000 failures=0 rate=4.73 clouds/s eta=2h 58m 31s
+progress 7778/58140 samples=1991168 failures=0 rate=4.72 clouds/s eta=2h 57m 40s
+progress 8000/58140 samples=2048000 failures=0 rate=4.72 clouds/s eta=2h 56m 54s
+progress 8277/58140 samples=2118912 failures=0 rate=4.72 clouds/s eta=2h 56m 6s
+progress 8500/58140 samples=2176000 failures=0 rate=4.72 clouds/s eta=2h 55m 27s
+progress 8768/58140 samples=2244608 failures=0 rate=4.71 clouds/s eta=2h 54m 49s
+progress 9000/58140 samples=2304000 failures=0 rate=4.70 clouds/s eta=2h 54m 8s
+progress 9277/58140 samples=2374912 failures=0 rate=4.70 clouds/s eta=2h 53m 16s
+progress 9500/58140 samples=2432000 failures=0 rate=4.70 clouds/s eta=2h 52m 36s
+progress 9772/58140 samples=2501632 failures=0 rate=4.69 clouds/s eta=2h 51m 51s
+progress 10000/58140 samples=2560000 failures=0 rate=4.69 clouds/s eta=2h 51m 7s
+progress 10279/58140 samples=2631424 failures=0 rate=4.69 clouds/s eta=2h 50m 10s
+progress 10500/58140 samples=2688000 failures=0 rate=4.69 clouds/s eta=2h 49m 27s
+progress 10782/58140 samples=2760192 failures=0 rate=4.69 clouds/s eta=2h 48m 27s
+progress 11000/58140 samples=2816000 failures=0 rate=4.69 clouds/s eta=2h 47m 39s
+progress 11272/58140 samples=2885632 failures=0 rate=4.68 clouds/s eta=2h 46m 51s
+progress 11500/58140 samples=2944000 failures=0 rate=4.68 clouds/s eta=2h 46m 3s
+progress 11780/58140 samples=3015680 failures=0 rate=4.68 clouds/s eta=2h 45m 5s
+progress 12000/58140 samples=3072000 failures=0 rate=4.68 clouds/s eta=2h 44m 22s
+progress 12271/58140 samples=3141376 failures=0 rate=4.67 clouds/s eta=2h 43m 33s
+progress 12500/58140 samples=3200000 failures=0 rate=4.67 clouds/s eta=2h 42m 43s
+progress 12777/58140 samples=3270912 failures=0 rate=4.67 clouds/s eta=2h 41m 47s
+progress 13000/58140 samples=3328000 failures=0 rate=4.67 clouds/s eta=2h 40m 59s
+progress 13276/58140 samples=3398653 failures=0 rate=4.67 clouds/s eta=2h 40m 4s
+progress 13500/58140 samples=3455997 failures=0 rate=4.67 clouds/s eta=2h 39m 19s
+progress 13778/58140 samples=3527165 failures=0 rate=4.67 clouds/s eta=2h 38m 21s
+progress 14000/58140 samples=3583997 failures=0 rate=4.67 clouds/s eta=2h 37m 41s
+progress 14285/58140 samples=3656957 failures=0 rate=4.67 clouds/s eta=2h 36m 37s
+progress 14500/58140 samples=3711997 failures=0 rate=4.67 clouds/s eta=2h 35m 51s
+progress 14781/58140 samples=3783933 failures=0 rate=4.67 clouds/s eta=2h 34m 51s
+progress 15000/58140 samples=3839997 failures=0 rate=4.66 clouds/s eta=2h 34m 8s
+progress 15278/58140 samples=3911165 failures=0 rate=4.66 clouds/s eta=2h 33m 10s
+progress 15500/58140 samples=3967997 failures=0 rate=4.66 clouds/s eta=2h 32m 22s
+progress 15770/58140 samples=4037117 failures=0 rate=4.66 clouds/s eta=2h 31m 31s
+progress 16000/58140 samples=4095997 failures=0 rate=4.66 clouds/s eta=2h 30m 47s
+progress 16266/58140 samples=4164093 failures=0 rate=4.65 clouds/s eta=2h 29m 58s
+progress 16500/58140 samples=4223997 failures=0 rate=4.65 clouds/s eta=2h 29m 9s
+progress 16781/58140 samples=4295933 failures=0 rate=4.65 clouds/s eta=2h 28m 8s
+progress 17000/58140 samples=4351997 failures=0 rate=4.65 clouds/s eta=2h 27m 21s
+progress 17277/58140 samples=4422909 failures=0 rate=4.65 clouds/s eta=2h 26m 23s
+progress 17500/58140 samples=4479997 failures=0 rate=4.65 clouds/s eta=2h 25m 35s
+progress 17783/58140 samples=4552445 failures=0 rate=4.65 clouds/s eta=2h 24m 32s
+progress 18000/58140 samples=4607997 failures=0 rate=4.65 clouds/s eta=2h 23m 47s
+progress 18283/58140 samples=4680445 failures=0 rate=4.65 clouds/s eta=2h 22m 44s
+progress 18500/58140 samples=4735997 failures=0 rate=4.65 clouds/s eta=2h 21m 59s
+progress 18773/58140 samples=4805885 failures=0 rate=4.65 clouds/s eta=2h 21m 4s
+progress 19000/58140 samples=4863997 failures=0 rate=4.65 clouds/s eta=2h 20m 17s
+progress 19281/58140 samples=4935933 failures=0 rate=4.65 clouds/s eta=2h 19m 17s
+progress 19500/58140 samples=4991997 failures=0 rate=4.65 clouds/s eta=2h 18m 34s
+progress 19771/58140 samples=5061373 failures=0 rate=4.65 clouds/s eta=2h 17m 39s
+progress 20000/58140 samples=5119997 failures=0 rate=4.65 clouds/s eta=2h 16m 49s
+progress 20279/58140 samples=5191421 failures=0 rate=4.65 clouds/s eta=2h 15m 49s
+progress 20500/58140 samples=5247997 failures=0 rate=4.64 clouds/s eta=2h 15m 4s
+progress 20783/58140 samples=5320445 failures=0 rate=4.65 clouds/s eta=2h 14m 1s
+progress 21000/58140 samples=5375997 failures=0 rate=4.65 clouds/s eta=2h 13m 15s
+progress 21291/58140 samples=5450493 failures=0 rate=4.65 clouds/s eta=2h 12m 8s
+progress 21500/58140 samples=5503997 failures=0 rate=4.65 clouds/s eta=2h 11m 21s
+progress 21784/58140 samples=5576701 failures=0 rate=4.65 clouds/s eta=2h 10m 19s
+progress 22000/58140 samples=5631997 failures=0 rate=4.65 clouds/s eta=2h 9m 32s
+progress 22284/58140 samples=5704701 failures=0 rate=4.65 clouds/s eta=2h 8m 30s
+progress 22500/58140 samples=5759997 failures=0 rate=4.65 clouds/s eta=2h 7m 45s
+progress 22780/58140 samples=5831677 failures=0 rate=4.65 clouds/s eta=2h 6m 45s
+progress 23000/58140 samples=5887997 failures=0 rate=4.65 clouds/s eta=2h 5m 58s
+progress 23275/58140 samples=5958397 failures=0 rate=4.65 clouds/s eta=2h 5m 0s
+progress 23500/58140 samples=6015997 failures=0 rate=4.65 clouds/s eta=2h 4m 13s
+progress 23784/58140 samples=6088701 failures=0 rate=4.65 clouds/s eta=2h 3m 11s
+progress 24000/58140 samples=6143997 failures=0 rate=4.65 clouds/s eta=2h 2m 26s
+progress 24276/58140 samples=6214653 failures=0 rate=4.65 clouds/s eta=2h 1m 27s
+progress 24500/58140 samples=6271997 failures=0 rate=4.65 clouds/s eta=2h 0m 42s
+progress 24782/58140 samples=6344189 failures=0 rate=4.65 clouds/s eta=1h 59m 40s
+progress 25000/58140 samples=6399995 failures=0 rate=4.65 clouds/s eta=1h 58m 53s
+progress 25277/58140 samples=6470907 failures=0 rate=4.65 clouds/s eta=1h 57m 54s
+progress 25500/58140 samples=6527995 failures=0 rate=4.65 clouds/s eta=1h 57m 5s
+progress 25774/58140 samples=6598139 failures=0 rate=4.65 clouds/s eta=1h 56m 7s
+progress 26000/58140 samples=6655995 failures=0 rate=4.64 clouds/s eta=1h 55m 22s
+progress 26267/58140 samples=6724347 failures=0 rate=4.64 clouds/s eta=1h 54m 27s
+progress 26500/58140 samples=6783995 failures=0 rate=4.64 clouds/s eta=1h 53m 40s
+progress 26780/58140 samples=6855675 failures=0 rate=4.64 clouds/s eta=1h 52m 39s
+progress 27000/58140 samples=6911995 failures=0 rate=4.64 clouds/s eta=1h 51m 54s
+progress 27266/58140 samples=6980091 failures=0 rate=4.64 clouds/s eta=1h 51m 0s
+progress 27500/58140 samples=7039995 failures=0 rate=4.63 clouds/s eta=1h 50m 10s
+progress 27771/58140 samples=7109371 failures=0 rate=4.63 clouds/s eta=1h 49m 14s
+progress 28000/58140 samples=7167995 failures=0 rate=4.63 clouds/s eta=1h 48m 27s
+progress 28271/58140 samples=7237371 failures=0 rate=4.63 clouds/s eta=1h 47m 30s
+progress 28500/58140 samples=7295995 failures=0 rate=4.63 clouds/s eta=1h 46m 43s
+progress 28767/58140 samples=7364347 failures=0 rate=4.63 clouds/s eta=1h 45m 48s
+progress 29000/58140 samples=7423995 failures=0 rate=4.63 clouds/s eta=1h 44m 59s
+progress 29265/58140 samples=7491835 failures=0 rate=4.62 clouds/s eta=1h 44m 4s
+progress 29500/58140 samples=7551995 failures=0 rate=4.62 clouds/s eta=1h 43m 17s
+progress 29755/58140 samples=7617275 failures=0 rate=4.62 clouds/s eta=1h 42m 26s
+progress 30000/58140 samples=7679995 failures=0 rate=4.61 clouds/s eta=1h 41m 38s
+progress 30261/58140 samples=7746811 failures=0 rate=4.61 clouds/s eta=1h 40m 44s
+progress 30500/58140 samples=7807995 failures=0 rate=4.61 clouds/s eta=1h 39m 55s
+progress 30765/58140 samples=7875835 failures=0 rate=4.61 clouds/s eta=1h 39m 0s
+progress 31000/58140 samples=7935995 failures=0 rate=4.61 clouds/s eta=1h 38m 12s
+progress 31271/58140 samples=8005371 failures=0 rate=4.61 clouds/s eta=1h 37m 14s
+progress 31500/58140 samples=8063995 failures=0 rate=4.60 clouds/s eta=1h 36m 27s
+progress 31762/58140 samples=8131067 failures=0 rate=4.60 clouds/s eta=1h 35m 33s
+progress 32000/58140 samples=8191995 failures=0 rate=4.60 clouds/s eta=1h 34m 41s
+progress 32261/58140 samples=8258806 failures=0 rate=4.60 clouds/s eta=1h 33m 47s
+progress 32500/58140 samples=8319990 failures=0 rate=4.60 clouds/s eta=1h 32m 57s
+progress 32757/58140 samples=8385782 failures=0 rate=4.59 clouds/s eta=1h 32m 4s
+progress 33000/58140 samples=8447990 failures=0 rate=4.59 clouds/s eta=1h 31m 14s
+progress 33253/58140 samples=8512758 failures=0 rate=4.59 clouds/s eta=1h 30m 23s
+progress 33500/58140 samples=8575990 failures=0 rate=4.59 clouds/s eta=1h 29m 31s
+progress 33761/58140 samples=8642806 failures=0 rate=4.58 clouds/s eta=1h 28m 37s
+progress 34000/58140 samples=8703990 failures=0 rate=4.58 clouds/s eta=1h 27m 46s
+progress 34260/58140 samples=8770550 failures=0 rate=4.58 clouds/s eta=1h 26m 52s
+progress 34500/58140 samples=8831990 failures=0 rate=4.58 clouds/s eta=1h 26m 2s
+progress 34759/58140 samples=8898292 failures=0 rate=4.58 clouds/s eta=1h 25m 7s
+progress 35000/58140 samples=8959988 failures=0 rate=4.58 clouds/s eta=1h 24m 16s
+progress 35268/58140 samples=9028596 failures=0 rate=4.58 clouds/s eta=1h 23m 19s
+progress 35500/58140 samples=9087988 failures=0 rate=4.58 clouds/s eta=1h 22m 28s
+progress 35762/58140 samples=9155060 failures=0 rate=4.57 clouds/s eta=1h 21m 32s
+progress 36000/58140 samples=9215988 failures=0 rate=4.57 clouds/s eta=1h 20m 42s
+progress 36274/58140 samples=9286132 failures=0 rate=4.57 clouds/s eta=1h 19m 42s
+progress 36500/58140 samples=9343988 failures=0 rate=4.57 clouds/s eta=1h 18m 53s
+progress 36749/58140 samples=9407732 failures=0 rate=4.57 clouds/s eta=1h 18m 2s
+progress 37000/58140 samples=9471988 failures=0 rate=4.57 clouds/s eta=1h 17m 9s
+progress 37258/58140 samples=9538036 failures=0 rate=4.56 clouds/s eta=1h 16m 15s
+progress 37500/58140 samples=9599988 failures=0 rate=4.56 clouds/s eta=1h 15m 24s
+progress 37758/58140 samples=9666036 failures=0 rate=4.56 clouds/s eta=1h 14m 29s
+progress 38000/58140 samples=9727988 failures=0 rate=4.56 clouds/s eta=1h 13m 37s
+progress 38260/58140 samples=9794548 failures=0 rate=4.56 clouds/s eta=1h 12m 42s
+progress 38500/58140 samples=9855988 failures=0 rate=4.56 clouds/s eta=1h 11m 50s
+progress 38763/58140 samples=9923316 failures=0 rate=4.55 clouds/s eta=1h 10m 54s
+progress 39000/58140 samples=9983988 failures=0 rate=4.55 clouds/s eta=1h 10m 4s
+progress 39253/58140 samples=10048756 failures=0 rate=4.55 clouds/s eta=1h 9m 10s
+progress 39500/58140 samples=10111988 failures=0 rate=4.55 clouds/s eta=1h 8m 18s
+progress 39761/58140 samples=10178804 failures=0 rate=4.55 clouds/s eta=1h 7m 21s
+progress 40000/58140 samples=10239988 failures=0 rate=4.55 clouds/s eta=1h 6m 30s
+progress 40257/58140 samples=10305780 failures=0 rate=4.54 clouds/s eta=1h 5m 35s
+progress 40500/58140 samples=10367988 failures=0 rate=4.54 clouds/s eta=1h 4m 43s
+progress 40769/58140 samples=10436852 failures=0 rate=4.54 clouds/s eta=1h 3m 44s
+progress 41000/58140 samples=10495988 failures=0 rate=4.54 clouds/s eta=1h 2m 54s
+progress 41263/58140 samples=10563316 failures=0 rate=4.54 clouds/s eta=1h 1m 57s
+progress 41500/58140 samples=10623988 failures=0 rate=4.54 clouds/s eta=1h 1m 6s
+progress 41750/58140 samples=10687988 failures=0 rate=4.54 clouds/s eta=1h 0m 13s
+progress 42000/58140 samples=10751988 failures=0 rate=4.53 clouds/s eta=59m 19s
+progress 42257/58140 samples=10817780 failures=0 rate=4.53 clouds/s eta=58m 23s
+progress 42500/58140 samples=10879988 failures=0 rate=4.53 clouds/s eta=57m 31s
+progress 42756/58140 samples=10945524 failures=0 rate=4.53 clouds/s eta=56m 35s
+progress 43000/58140 samples=11007988 failures=0 rate=4.53 clouds/s eta=55m 42s
+progress 43266/58140 samples=11076084 failures=0 rate=4.53 clouds/s eta=54m 44s
+progress 43500/58140 samples=11135988 failures=0 rate=4.53 clouds/s eta=53m 53s
+progress 43759/58140 samples=11202292 failures=0 rate=4.53 clouds/s eta=52m 57s
+progress 44000/58140 samples=11263988 failures=0 rate=4.53 clouds/s eta=52m 4s
+progress 44280/58140 samples=11335668 failures=0 rate=4.53 clouds/s eta=51m 1s
+progress 44500/58140 samples=11391988 failures=0 rate=4.53 clouds/s eta=50m 13s
+progress 44774/58140 samples=11462132 failures=0 rate=4.53 clouds/s eta=49m 12s
+progress 45000/58140 samples=11519988 failures=0 rate=4.53 clouds/s eta=48m 22s
+progress 45269/58140 samples=11588852 failures=0 rate=4.53 clouds/s eta=47m 23s
+progress 45500/58140 samples=11647988 failures=0 rate=4.53 clouds/s eta=46m 33s
+progress 45753/58140 samples=11712756 failures=0 rate=4.52 clouds/s eta=45m 38s
+progress 46000/58140 samples=11775988 failures=0 rate=4.52 clouds/s eta=44m 44s
+progress 46261/58140 samples=11842804 failures=0 rate=4.52 clouds/s eta=43m 47s
+progress 46500/58140 samples=11903985 failures=0 rate=4.52 clouds/s eta=42m 54s
+progress 46772/58140 samples=11973617 failures=0 rate=4.52 clouds/s eta=41m 54s
+progress 47000/58140 samples=12031985 failures=0 rate=4.52 clouds/s eta=41m 3s
+progress 47273/58140 samples=12101873 failures=0 rate=4.52 clouds/s eta=40m 3s
+progress 47500/58140 samples=12159985 failures=0 rate=4.52 clouds/s eta=39m 13s
+progress 47769/58140 samples=12228849 failures=0 rate=4.52 clouds/s eta=38m 13s
+progress 48000/58140 samples=12287985 failures=0 rate=4.52 clouds/s eta=37m 22s
+progress 48269/58140 samples=12356849 failures=0 rate=4.52 clouds/s eta=36m 23s
+progress 48500/58140 samples=12415985 failures=0 rate=4.52 clouds/s eta=35m 31s
+progress 48760/58140 samples=12482545 failures=0 rate=4.52 clouds/s eta=34m 34s
+progress 49000/58140 samples=12543985 failures=0 rate=4.52 clouds/s eta=33m 41s
+progress 49270/58140 samples=12613105 failures=0 rate=4.52 clouds/s eta=32m 42s
+progress 49500/58140 samples=12671985 failures=0 rate=4.52 clouds/s eta=31m 51s
+progress 49765/58140 samples=12739825 failures=0 rate=4.52 clouds/s eta=30m 53s
+progress 50000/58140 samples=12799985 failures=0 rate=4.52 clouds/s eta=30m 1s
+progress 50271/58140 samples=12869360 failures=0 rate=4.52 clouds/s eta=29m 1s
+progress 50500/58140 samples=12927984 failures=0 rate=4.52 clouds/s eta=28m 10s
+progress 50767/58140 samples=12996336 failures=0 rate=4.52 clouds/s eta=27m 11s
+progress 51000/58140 samples=13055984 failures=0 rate=4.52 clouds/s eta=26m 20s
+progress 51269/58140 samples=13124848 failures=0 rate=4.52 clouds/s eta=25m 20s
+progress 51500/58140 samples=13183984 failures=0 rate=4.52 clouds/s eta=24m 29s
+progress 51761/58140 samples=13250800 failures=0 rate=4.52 clouds/s eta=23m 32s
+progress 52000/58140 samples=13311984 failures=0 rate=4.52 clouds/s eta=22m 39s
+progress 52267/58140 samples=13380336 failures=0 rate=4.52 clouds/s eta=21m 40s
+progress 52500/58140 samples=13439984 failures=0 rate=4.52 clouds/s eta=20m 48s
+progress 52776/58140 samples=13510640 failures=0 rate=4.52 clouds/s eta=19m 47s
+progress 53000/58140 samples=13567984 failures=0 rate=4.52 clouds/s eta=18m 57s
+progress 53266/58140 samples=13636080 failures=0 rate=4.52 clouds/s eta=17m 58s
+progress 53500/58140 samples=13695984 failures=0 rate=4.52 clouds/s eta=17m 7s
+progress 53767/58140 samples=13764336 failures=0 rate=4.52 clouds/s eta=16m 8s
+progress 54000/58140 samples=13823984 failures=0 rate=4.52 clouds/s eta=15m 16s
+progress 54277/58140 samples=13894896 failures=0 rate=4.52 clouds/s eta=14m 15s
+progress 54500/58140 samples=13951984 failures=0 rate=4.52 clouds/s eta=13m 26s
+progress 54760/58140 samples=14018544 failures=0 rate=4.52 clouds/s eta=12m 28s
+progress 55000/58140 samples=14079984 failures=0 rate=4.52 clouds/s eta=11m 35s
+progress 55266/58140 samples=14148080 failures=0 rate=4.52 clouds/s eta=10m 36s
+progress 55500/58140 samples=14207984 failures=0 rate=4.51 clouds/s eta=9m 44s
+progress 55766/58140 samples=14276080 failures=0 rate=4.51 clouds/s eta=8m 45s
+progress 56000/58140 samples=14335984 failures=0 rate=4.51 clouds/s eta=7m 54s
+progress 56266/58140 samples=14404080 failures=0 rate=4.51 clouds/s eta=6m 55s
+progress 56500/58140 samples=14463984 failures=0 rate=4.51 clouds/s eta=6m 3s
+progress 56766/58140 samples=14532080 failures=0 rate=4.51 clouds/s eta=5m 4s
+progress 57000/58140 samples=14591984 failures=0 rate=4.51 clouds/s eta=4m 12s
+progress 57266/58140 samples=14660080 failures=0 rate=4.51 clouds/s eta=3m 13s
+progress 57500/58140 samples=14719984 failures=0 rate=4.51 clouds/s eta=2m 21s
+progress 57761/58140 samples=14786800 failures=0 rate=4.51 clouds/s eta=1m 24s
+progress 58000/58140 samples=14847984 failures=0 rate=4.51 clouds/s eta=31s
+progress 58140/58140 samples=14883824 failures=0 rate=4.51 clouds/s eta=0s
+Done: samples=14883824, failures=0, time=3h 34m 51s
+/home/qinghe/.codex/worktrees/315c/PU-Ray/venv/lib/python3.10/site-packages/torch/cuda/__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+Building cache: 415 clouds x 512 queries (max 212480 samples) -> /mnt/datasets/BuildingWorld_Backup/PU-Ray_generated/BuildingWorld_Calgary_QueryCache_128_512_q256_full/val
+progress 100/415 samples=51200 failures=0 rate=3.09 clouds/s eta=1m 42s
+progress 200/415 samples=102400 failures=0 rate=3.20 clouds/s eta=1m 7s
+progress 300/415 samples=153600 failures=0 rate=3.26 clouds/s eta=35s
+progress 400/415 samples=204800 failures=0 rate=3.30 clouds/s eta=4s
+progress 415/415 samples=212480 failures=0 rate=3.31 clouds/s eta=0s
+Done: samples=212480, failures=0, time=2m 5s
+/home/qinghe/.codex/worktrees/315c/PU-Ray/venv/lib/python3.10/site-packages/torch/cuda/__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+cuda

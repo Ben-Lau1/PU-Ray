@@ -16,6 +16,27 @@ from torch import nn, cos, sin
 from collections import OrderedDict
 
 
+def read_point_cloud_file(path, nrows=None, seed=None, shuffle=False):
+    path = str(path)
+    if path.endswith(".npy"):
+        points = np.load(path, mmap_mode="r")
+        if nrows is not None and nrows < len(points):
+            stable = sum((i + 1) * ord(c) for i, c in enumerate(os.path.basename(path)))
+            rng = np.random.default_rng((seed or 0) + stable)
+            idx = rng.choice(len(points), size=nrows, replace=False)
+            points = points[idx]
+        elif nrows is not None:
+            points = points[:nrows]
+        points = np.asarray(points[:, :3], dtype=np.float64)
+        df = pd.DataFrame(points, columns=["x", "y", "z"])
+    else:
+        df = pd.read_csv(path, sep=" ", names=["x", "y", "z"], nrows=nrows)
+
+    if shuffle:
+        df = df.sample(frac=1, random_state=seed)
+    return df
+
+
 class TrainData(Dataset):
     """
     A Torch Dataset class to import point cloud data
@@ -58,9 +79,7 @@ class TrainData(Dataset):
             if num_sample != None and i == num_sample:
                 break
 
-            input_df = pd.read_csv(
-                f"{input_dir}/{filename}", sep=" ", names=["x", "y", "z"]
-            )
+            input_df = read_point_cloud_file(f"{input_dir}/{filename}")
             if num_op == None:
                 num_op = len(input_df)
 
@@ -70,11 +89,18 @@ class TrainData(Dataset):
                 .to("cpu")
             )
 
-            query_df = pd.read_csv(
-                f"{query_dir}/{filename}", sep=" ", names=["x", "y", "z"]
+            if num_sample != None:
+                query_budget = num_query // num_sample + 1
+            else:
+                query_budget = num_query // len(file_li) + 1
+            query_df = read_point_cloud_file(
+                f"{query_dir}/{filename}",
+                nrows=query_budget,
+                seed=seed,
+                shuffle=True,
             )
             query_pc = (
-                torch.tensor(query_df.sample(frac=1, random_state=seed).values)
+                torch.tensor(query_df.values)
                 .double()
                 .to("cpu")
             )
@@ -721,7 +747,13 @@ class RayMarchingLoss(nn.Module):
 
     def gaussian_weights(self, criteria):
         return torch.exp(
-            -(criteria**2 / (2 * torch.mean(criteria**2, dim=-1)).unsqueeze(-1))
+            -(
+                criteria**2
+                / (
+                    2
+                    * torch.clamp(torch.mean(criteria**2, dim=-1), min=1e-12)
+                ).unsqueeze(-1)
+            )
         )
 
     def forward(
@@ -752,7 +784,7 @@ class RayMarchingLoss(nn.Module):
             ) / torch.sum(local_weights, -1, keepdim=True)
 
             # Step surplus for big step loss
-            epsilon[epsilon > 0] = 0
+            epsilon_surplus = torch.clamp(epsilon, max=0)
 
             # Losses are defined as below
             tangent_loss = torch.mean(
@@ -763,11 +795,12 @@ class RayMarchingLoss(nn.Module):
                         * local_weights,
                         -1,
                     )
-                    / torch.sum(local_weights, -1)
+                    / torch.clamp(torch.sum(local_weights, -1), min=1e-12)
+                    + 1e-12
                 )
             )
             marching_step_loss = torch.mean(torch.abs((march_depths - march_depths_gt)))
-            epsilon_loss = torch.mean(-epsilon)
+            epsilon_loss = torch.mean(-epsilon_surplus)
 
             # return combined loss
             return (

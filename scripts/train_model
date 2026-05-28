@@ -13,6 +13,17 @@ from torch.utils.data import DataLoader
 from torch import nn
 
 
+def format_seconds(seconds):
+    seconds = int(seconds)
+    hours, seconds = divmod(seconds, 3600)
+    minutes, seconds = divmod(seconds, 60)
+    if hours:
+        return f"{hours}h {minutes}m {seconds}s"
+    if minutes:
+        return f"{minutes}m {seconds}s"
+    return f"{seconds}s"
+
+
 def main(args):
     torch.cuda.manual_seed(args.seed)
     torch.cuda.empty_cache()
@@ -24,7 +35,7 @@ def main(args):
     if args.verbose:
         log_target = sys.stdout
     else:
-        log_target = open(f"./log/{args.log}.log", "w")
+        log_target = open(f"./log/{args.log}.log", "w", buffering=1)
 
     # Load the model
     model = nn.DataParallel(PUray(device=device, steps=args.marching_steps)).to(device)
@@ -93,6 +104,7 @@ def main(args):
     )
 
     best = np.inf
+    epoch_times = []
     for epoch in range(args.num_epochs):
         start_time = time.time()
 
@@ -197,15 +209,37 @@ def main(args):
             )
 
         val_errs = torch.cat(val_errs, 0)
-        outstr = f"Validation Loss: {val_loss / val_count} / MAE: {torch.mean(torch.absolute(val_errs))} / RMSE: {torch.sqrt(torch.mean(torch.square(val_errs)))}"
+        val_mae = torch.mean(torch.absolute(val_errs))
+        val_rmse = torch.sqrt(torch.mean(torch.square(val_errs)))
+        outstr = f"Validation Loss: {val_loss / val_count} / MAE: {val_mae} / RMSE: {val_rmse}"
         print(outstr, file=log_target)
-        print(f"Time: {time.time() - start_time}", file=log_target)
+        epoch_time = time.time() - start_time
+        epoch_times.append(epoch_time)
+        eta = float(np.mean(epoch_times)) * (args.num_epochs - epoch - 1)
+        print(
+            f"Time: {format_seconds(epoch_time)} / ETA: {format_seconds(eta)}",
+            file=log_target,
+        )
 
         # Save the model
-        if torch.mean(torch.absolute(val_errs)) < best:
-            best = torch.mean(torch.absolute(val_errs))
+        if val_mae < best:
+            best = val_mae
             print(f"Save model to ./models/{args.log}.pt", file=log_target)
             torch.save(model.state_dict(), f"./models/{args.log}.pt")
+
+        last_checkpoint = {
+            "epoch": epoch,
+            "model_state_dict": model.state_dict(),
+            "optimizer_state_dict": optimizer.state_dict(),
+            "scheduler_state_dict": scheduler.state_dict(),
+            "best_mae": float(best),
+            "val_mae": val_mae.item(),
+            "val_rmse": val_rmse.item(),
+            "args": vars(args),
+        }
+        last_checkpoint_path = f"./models/{args.log}_last_model.pth"
+        torch.save(last_checkpoint, last_checkpoint_path)
+        print(f"Save last checkpoint to {last_checkpoint_path}", file=log_target)
 
         log_target.flush()
 

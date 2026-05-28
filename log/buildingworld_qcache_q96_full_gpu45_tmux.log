@@ -1,0 +1,24 @@
+START Thu May 28 02:29:36 CST 2026
+/home/qinghe/.codex/worktrees/315c/PU-Ray/venv/lib/python3.10/site-packages/torch/cuda/__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+Building cache: 58140 clouds x 96 queries (max 5581440 samples) -> /mnt/datasets/BuildingWorld_Backup/PU-Ray_generated/BuildingWorld_Calgary_QueryCache_128_512_q96_full/train
+progress 395/58140 samples=37920 failures=0 rate=6.57 clouds/s eta=2h 26m 32s
+progress 500/58140 samples=48000 failures=0 rate=6.56 clouds/s eta=2h 26m 32s
+progress 898/58140 samples=86208 failures=0 rate=6.59 clouds/s eta=2h 24m 50s
+progress 1000/58140 samples=96000 failures=0 rate=6.60 clouds/s eta=2h 24m 12s
+progress 1389/58140 samples=133344 failures=0 rate=6.57 clouds/s eta=2h 23m 58s
+progress 1500/58140 samples=144000 failures=0 rate=6.57 clouds/s eta=2h 23m 35s
+progress 1878/58140 samples=180288 failures=0 rate=6.51 clouds/s eta=2h 24m 0s
+progress 2000/58140 samples=192000 failures=0 rate=6.51 clouds/s eta=2h 23m 43s
+progress 2375/58140 samples=228000 failures=0 rate=6.47 clouds/s eta=2h 23m 43s
+progress 2500/58140 samples=240000 failures=0 rate=6.46 clouds/s eta=2h 23m 26s
+progress 2871/58140 samples=275616 failures=0 rate=6.42 clouds/s eta=2h 23m 25s
+progress 3000/58140 samples=288000 failures=0 rate=6.42 clouds/s eta=2h 23m 8s
+progress 3383/58140 samples=324768 failures=0 rate=6.42 clouds/s eta=2h 22m 15s
+progress 3500/58140 samples=336000 failures=0 rate=6.41 clouds/s eta=2h 22m 2s
+progress 3879/58140 samples=372384 failures=0 rate=6.40 clouds/s eta=2h 21m 19s
+progress 4000/58140 samples=384000 failures=0 rate=6.40 clouds/s eta=2h 20m 57s
+progress 4379/58140 samples=420384 failures=0 rate=6.39 clouds/s eta=2h 20m 12s
+progress 4500/58140 samples=432000 failures=0 rate=6.39 clouds/s eta=2h 19m 51s
+progress 4886/58140 samples=469056 failures=0 rate=6.39 clouds/s eta=2h 18m 48s
+progress 5000/58140 samples=480000 failures=0 rate=6.39 clouds/s eta=2h 18m 33s

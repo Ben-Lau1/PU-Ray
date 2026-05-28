@@ -1,0 +1,72 @@
+{
+  "100231": {
+    "source_ply": "/home/qinghe/workshop/PU-Ray/100231_output.ply",
+    "preprocessed_xyz": "/home/qinghe/workshop/PU-Ray/results/uploaded_128_to_512/preprocessed_xyz/100231_uploaded_aligned_128.xyz",
+    "recovered_xyz": "/home/qinghe/workshop/PU-Ray/results/uploaded_128_to_512/recovered_xyz/100231_recovered_512.xyz",
+    "source_points": 33076,
+    "aligned_input_points": 33076,
+    "gt512_points": 407896,
+    "recovered_points": 407896,
+    "alignment": {
+      "perm": [
+        0,
+        1,
+        2
+      ],
+      "flips": [
+        false,
+        false,
+        false
+      ],
+      "cd_to_dataset_input128": 0.27349356419547843,
+      "hd_to_dataset_input128": 1.242728503933642
+    },
+    "aligned128_vs_gt512": {
+      "cd": 0.2669548473161132,
+      "hd": 1.2765955007000525,
+      "input_to_gt_mean": 0.1667020802780256,
+      "gt_to_input_mean": 0.10025276703808758
+    },
+    "recovered512_vs_gt512": {
+      "cd": 0.22701200799658677,
+      "hd": 1.2765955007000525,
+      "recovered_to_gt_mean": 0.16023490319627773,
+      "gt_to_recovered_mean": 0.06677710480030906
+    }
+  },
+  "10101": {
+    "source_ply": "/home/qinghe/workshop/PU-Ray/10101_output.ply",
+    "preprocessed_xyz": "/home/qinghe/workshop/PU-Ray/results/uploaded_128_to_512/preprocessed_xyz/10101_uploaded_aligned_128.xyz",
+    "recovered_xyz": "/home/qinghe/workshop/PU-Ray/results/uploaded_128_to_512/recovered_xyz/10101_recovered_512.xyz",
+    "source_points": 21089,
+    "aligned_input_points": 21089,
+    "gt512_points": 346910,
+    "recovered_points": 346910,
+    "alignment": {
+      "perm": [
+        0,
+        1,
+        2
+      ],
+      "flips": [
+        false,
+        false,
+        false
+      ],
+      "cd_to_dataset_input128": 1.7095445677107914,
+      "hd_to_dataset_input128": 3.758286709163855
+    },
+    "aligned128_vs_gt512": {
+      "cd": 1.7260781708841015,
+      "hd": 3.718275730954555,
+      "input_to_gt_mean": 0.7991575727578006,
+      "gt_to_input_mean": 0.9269205981263009
+    },
+    "recovered512_vs_gt512": {
+      "cd": 1.6888688740170463,
+      "hd": 3.726133497499234,
+      "recovered_to_gt_mean": 0.7888742680843372,
+      "gt_to_recovered_mean": 0.8999946059327091
+    }
+  }
+}

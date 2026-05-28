@@ -1,0 +1,185 @@
+Number of parameters: 38916
+Train samples: 14883824
+Val samples: 212480
+Epoch 0, Loss: nan / MAE: nan / RMSE: nan
+Validation Loss: nan / MAE: nan / RMSE: nan
+Time: 5m 40s / ETA: 11h 15m 24s
+Save last checkpoint to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pt
+Epoch 1, Loss: nan / MAE: nan / RMSE: nan
+Validation Loss: nan / MAE: nan / RMSE: nan
+Time: 5m 38s / ETA: 11h 8m 7s
+Save last checkpoint to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pt
+Epoch 2, Loss: nan / MAE: nan / RMSE: nan
+Validation Loss: nan / MAE: nan / RMSE: nan
+Time: 5m 38s / ETA: 11h 1m 55s
+Save last checkpoint to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pt
+Epoch 3, Loss: nan / MAE: nan / RMSE: nan
+Validation Loss: nan / MAE: nan / RMSE: nan
+Time: 5m 39s / ETA: 10h 56m 6s
+Save last checkpoint to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pt
+Epoch 4, Loss: nan / MAE: nan / RMSE: nan
+Validation Loss: nan / MAE: nan / RMSE: nan
+Time: 5m 40s / ETA: 10h 50m 42s
+Save last checkpoint to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pt
+Save epoch checkpoint to ./models/buildingworld_qcache_q256_long_gpu45_epoch_0005.pth
+Epoch 5, Loss: nan / MAE: nan / RMSE: nan
+Validation Loss: nan / MAE: nan / RMSE: nan
+Time: 5m 39s / ETA: 10h 44m 54s
+Save last checkpoint to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pt
+Epoch 6, Loss: nan / MAE: nan / RMSE: nan
+Validation Loss: nan / MAE: nan / RMSE: nan
+Time: 5m 39s / ETA: 10h 39m 8s
+Save last checkpoint to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pt
+Epoch 7, Loss: nan / MAE: nan / RMSE: nan
+Validation Loss: nan / MAE: nan / RMSE: nan
+Time: 5m 39s / ETA: 10h 33m 24s
+Save last checkpoint to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pt
+Epoch 8, Loss: nan / MAE: nan / RMSE: nan
+Validation Loss: nan / MAE: nan / RMSE: nan
+Time: 5m 38s / ETA: 10h 27m 37s
+Save last checkpoint to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pt
+Epoch 9, Loss: nan / MAE: nan / RMSE: nan
+Validation Loss: nan / MAE: nan / RMSE: nan
+Time: 5m 39s / ETA: 10h 21m 57s
+Save last checkpoint to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pt
+Save epoch checkpoint to ./models/buildingworld_qcache_q256_long_gpu45_epoch_0010.pth
+Epoch 10, Loss: nan / MAE: nan / RMSE: nan
+Validation Loss: nan / MAE: nan / RMSE: nan
+Time: 5m 38s / ETA: 10h 16m 13s
+Save last checkpoint to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pt
+Epoch 11, Loss: nan / MAE: nan / RMSE: nan
+Validation Loss: nan / MAE: nan / RMSE: nan
+Time: 5m 38s / ETA: 10h 10m 32s
+Save last checkpoint to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pt
+Epoch 12, Loss: nan / MAE: nan / RMSE: nan
+Validation Loss: nan / MAE: nan / RMSE: nan
+Time: 5m 39s / ETA: 10h 4m 54s
+Save last checkpoint to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pt
+Epoch 13, Loss: nan / MAE: nan / RMSE: nan
+Validation Loss: nan / MAE: nan / RMSE: nan
+Time: 5m 39s / ETA: 9h 59m 13s
+Save last checkpoint to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pt
+Epoch 14, Loss: nan / MAE: nan / RMSE: nan
+Validation Loss: nan / MAE: nan / RMSE: nan
+Time: 5m 39s / ETA: 9h 53m 37s
+Save last checkpoint to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pt
+Save epoch checkpoint to ./models/buildingworld_qcache_q256_long_gpu45_epoch_0015.pth
+Epoch 15, Loss: nan / MAE: nan / RMSE: nan
+Validation Loss: nan / MAE: nan / RMSE: nan
+Time: 5m 39s / ETA: 9h 47m 57s
+Save last checkpoint to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pt
+Epoch 16, Loss: nan / MAE: nan / RMSE: nan
+Validation Loss: nan / MAE: nan / RMSE: nan
+Time: 5m 38s / ETA: 9h 42m 16s
+Save last checkpoint to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pt
+Epoch 17, Loss: nan / MAE: nan / RMSE: nan
+Validation Loss: nan / MAE: nan / RMSE: nan
+Time: 5m 38s / ETA: 9h 36m 34s
+Save last checkpoint to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pt
+Epoch 18, Loss: nan / MAE: nan / RMSE: nan
+Validation Loss: nan / MAE: nan / RMSE: nan
+Time: 5m 38s / ETA: 9h 30m 53s
+Save last checkpoint to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pt
+Epoch 19, Loss: nan / MAE: nan / RMSE: nan
+Validation Loss: nan / MAE: nan / RMSE: nan
+Time: 5m 39s / ETA: 9h 25m 16s
+Save last checkpoint to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pt
+Save epoch checkpoint to ./models/buildingworld_qcache_q256_long_gpu45_epoch_0020.pth
+Epoch 20, Loss: nan / MAE: nan / RMSE: nan
+Validation Loss: nan / MAE: nan / RMSE: nan
+Time: 5m 38s / ETA: 9h 19m 34s
+Save last checkpoint to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pt
+Epoch 21, Loss: nan / MAE: nan / RMSE: nan
+Validation Loss: nan / MAE: nan / RMSE: nan
+Time: 5m 38s / ETA: 9h 13m 53s
+Save last checkpoint to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pt
+Epoch 22, Loss: nan / MAE: nan / RMSE: nan
+Validation Loss: nan / MAE: nan / RMSE: nan
+Time: 5m 38s / ETA: 9h 8m 11s
+Save last checkpoint to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pt
+Epoch 23, Loss: nan / MAE: nan / RMSE: nan
+Validation Loss: nan / MAE: nan / RMSE: nan
+Time: 5m 38s / ETA: 9h 2m 29s
+Save last checkpoint to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pt
+Epoch 24, Loss: nan / MAE: nan / RMSE: nan
+Validation Loss: nan / MAE: nan / RMSE: nan
+Time: 5m 38s / ETA: 8h 56m 47s
+Save last checkpoint to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pt
+Save epoch checkpoint to ./models/buildingworld_qcache_q256_long_gpu45_epoch_0025.pth
+Epoch 25, Loss: nan / MAE: nan / RMSE: nan
+Validation Loss: nan / MAE: nan / RMSE: nan
+Time: 5m 38s / ETA: 8h 51m 7s
+Save last checkpoint to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pt
+Epoch 26, Loss: nan / MAE: nan / RMSE: nan
+Validation Loss: nan / MAE: nan / RMSE: nan
+Time: 5m 38s / ETA: 8h 45m 27s
+Save last checkpoint to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pt
+Epoch 27, Loss: nan / MAE: nan / RMSE: nan
+Validation Loss: nan / MAE: nan / RMSE: nan
+Time: 5m 38s / ETA: 8h 39m 47s
+Save last checkpoint to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pt
+Epoch 28, Loss: nan / MAE: nan / RMSE: nan
+Validation Loss: nan / MAE: nan / RMSE: nan
+Time: 5m 38s / ETA: 8h 34m 7s
+Save last checkpoint to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pt
+Epoch 29, Loss: nan / MAE: nan / RMSE: nan
+Validation Loss: nan / MAE: nan / RMSE: nan
+Time: 5m 38s / ETA: 8h 28m 27s
+Save last checkpoint to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pt
+Save epoch checkpoint to ./models/buildingworld_qcache_q256_long_gpu45_epoch_0030.pth
+Epoch 30, Loss: nan / MAE: nan / RMSE: nan
+Validation Loss: nan / MAE: nan / RMSE: nan
+Time: 5m 38s / ETA: 8h 22m 48s
+Save last checkpoint to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pt
+Epoch 31, Loss: nan / MAE: nan / RMSE: nan
+Validation Loss: nan / MAE: nan / RMSE: nan
+Time: 5m 38s / ETA: 8h 17m 8s
+Save last checkpoint to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pt
+Epoch 32, Loss: nan / MAE: nan / RMSE: nan
+Validation Loss: nan / MAE: nan / RMSE: nan
+Time: 5m 38s / ETA: 8h 11m 28s
+Save last checkpoint to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pt
+Epoch 33, Loss: nan / MAE: nan / RMSE: nan
+Validation Loss: nan / MAE: nan / RMSE: nan
+Time: 5m 38s / ETA: 8h 5m 48s
+Save last checkpoint to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pt
+Epoch 34, Loss: nan / MAE: nan / RMSE: nan
+Validation Loss: nan / MAE: nan / RMSE: nan
+Time: 5m 38s / ETA: 8h 0m 8s
+Save last checkpoint to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_long_gpu45_last_model.pt
+Save epoch checkpoint to ./models/buildingworld_qcache_q256_long_gpu45_epoch_0035.pth

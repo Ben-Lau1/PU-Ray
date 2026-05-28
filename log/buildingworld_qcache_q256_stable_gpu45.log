@@ -1,0 +1,667 @@
+Number of parameters: 38916
+Train samples: 14883824
+Val samples: 212480
+Epoch 0, Loss: 0.09076428281311805 / MAE: 0.02665838599205017 / RMSE: 0.04606184363365173
+Validation Loss: 0.08149328711197656 / MAE: 0.024020526558160782 / RMSE: 0.04219597578048706
+Time: 5m 43s / ETA: 11h 22m 1s
+Save model to ./models/buildingworld_qcache_q256_stable_gpu45.pt
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 1, Loss: 0.07593189878604172 / MAE: 0.022394167259335518 / RMSE: 0.03930506855249405
+Validation Loss: 0.07107062364886405 / MAE: 0.02067294344305992 / RMSE: 0.03753039240837097
+Time: 5m 41s / ETA: 11h 14m 17s
+Save model to ./models/buildingworld_qcache_q256_stable_gpu45.pt
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 2, Loss: 0.06051218970575827 / MAE: 0.01717306114733219 / RMSE: 0.031928520649671555
+Validation Loss: 0.051722755645263845 / MAE: 0.013818942941725254 / RMSE: 0.02839895896613598
+Time: 5m 41s / ETA: 11h 7m 53s
+Save model to ./models/buildingworld_qcache_q256_stable_gpu45.pt
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 3, Loss: 0.048070397538162286 / MAE: 0.012817277573049068 / RMSE: 0.02636183798313141
+Validation Loss: 0.04752881589386776 / MAE: 0.012907909229397774 / RMSE: 0.026308661326766014
+Time: 5m 42s / ETA: 11h 1m 59s
+Save model to ./models/buildingworld_qcache_q256_stable_gpu45.pt
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 4, Loss: 0.04415573530907266 / MAE: 0.011448860168457031 / RMSE: 0.02479654550552368
+Validation Loss: 0.04373446670082718 / MAE: 0.011052855290472507 / RMSE: 0.025138026103377342
+Time: 5m 42s / ETA: 10h 56m 30s
+Save model to ./models/buildingworld_qcache_q256_stable_gpu45.pt
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Save epoch checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_epoch_0005.pth
+Epoch 5, Loss: 0.041502863631067935 / MAE: 0.010572979226708412 / RMSE: 0.023651469498872757
+Validation Loss: 0.04061294453070256 / MAE: 0.010038050822913647 / RMSE: 0.023944968357682228
+Time: 5m 42s / ETA: 10h 50m 44s
+Save model to ./models/buildingworld_qcache_q256_stable_gpu45.pt
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 6, Loss: 0.04016059460917741 / MAE: 0.010102159343659878 / RMSE: 0.02306678518652916
+Validation Loss: 0.03995035667736846 / MAE: 0.009780206717550755 / RMSE: 0.023588811978697777
+Time: 5m 42s / ETA: 10h 44m 55s
+Save model to ./models/buildingworld_qcache_q256_stable_gpu45.pt
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 7, Loss: 0.038847327156584566 / MAE: 0.009700309485197067 / RMSE: 0.022441526874899864
+Validation Loss: 0.039654085677410925 / MAE: 0.009678654372692108 / RMSE: 0.023624034598469734
+Time: 5m 42s / ETA: 10h 39m 17s
+Save model to ./models/buildingworld_qcache_q256_stable_gpu45.pt
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 8, Loss: 0.037990699929439646 / MAE: 0.009413107298314571 / RMSE: 0.022046338766813278
+Validation Loss: 0.038819474672760874 / MAE: 0.009319542907178402 / RMSE: 0.02354925125837326
+Time: 5m 42s / ETA: 10h 33m 33s
+Save model to ./models/buildingworld_qcache_q256_stable_gpu45.pt
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 9, Loss: 0.037180636535681405 / MAE: 0.009168407879769802 / RMSE: 0.021673722192645073
+Validation Loss: 0.03677529654116666 / MAE: 0.008875544182956219 / RMSE: 0.02190561406314373
+Time: 5m 42s / ETA: 10h 27m 49s
+Save model to ./models/buildingworld_qcache_q256_stable_gpu45.pt
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Save epoch checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_epoch_0010.pth
+Epoch 10, Loss: 0.03652096194997798 / MAE: 0.008981282822787762 / RMSE: 0.02127622626721859
+Validation Loss: 0.03618074651073699 / MAE: 0.008714710362255573 / RMSE: 0.021467948332428932
+Time: 5m 41s / ETA: 10h 22m 2s
+Save model to ./models/buildingworld_qcache_q256_stable_gpu45.pt
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 11, Loss: 0.036049130434074476 / MAE: 0.008826417848467827 / RMSE: 0.021087439730763435
+Validation Loss: 0.035998440642202124 / MAE: 0.008712001144886017 / RMSE: 0.0212009958922863
+Time: 5m 41s / ETA: 10h 16m 15s
+Save model to ./models/buildingworld_qcache_q256_stable_gpu45.pt
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 12, Loss: 0.035600919548359276 / MAE: 0.00868199858814478 / RMSE: 0.020805995911359787
+Validation Loss: 0.03541521621121841 / MAE: 0.008623951114714146 / RMSE: 0.02081170864403248
+Time: 5m 41s / ETA: 10h 10m 26s
+Save model to ./models/buildingworld_qcache_q256_stable_gpu45.pt
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 13, Loss: 0.03509125140218887 / MAE: 0.008533245883882046 / RMSE: 0.02058221399784088
+Validation Loss: 0.03503172003628803 / MAE: 0.00826235394924879 / RMSE: 0.020952610298991203
+Time: 5m 41s / ETA: 10h 4m 38s
+Save model to ./models/buildingworld_qcache_q256_stable_gpu45.pt
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 14, Loss: 0.0345177599452028 / MAE: 0.008351881057024002 / RMSE: 0.020278189331293106
+Validation Loss: 0.03410537969083501 / MAE: 0.00821575429290533 / RMSE: 0.020240256562829018
+Time: 5m 41s / ETA: 9h 58m 49s
+Save model to ./models/buildingworld_qcache_q256_stable_gpu45.pt
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Save epoch checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_epoch_0015.pth
+Epoch 15, Loss: 0.03451444504375823 / MAE: 0.008366275578737259 / RMSE: 0.020248381420969963
+Validation Loss: 0.03416971924328489 / MAE: 0.008217350579798222 / RMSE: 0.020315565168857574
+Time: 5m 41s / ETA: 9h 53m 4s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 16, Loss: 0.034153795099874956 / MAE: 0.00822443701326847 / RMSE: 0.020139459520578384
+Validation Loss: 0.03498630516758844 / MAE: 0.008510293439030647 / RMSE: 0.020706668496131897
+Time: 5m 41s / ETA: 9h 47m 20s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 17, Loss: 0.03368495126433636 / MAE: 0.008104567416012287 / RMSE: 0.019834455102682114
+Validation Loss: 0.03292562332460616 / MAE: 0.007850177586078644 / RMSE: 0.019575748592615128
+Time: 5m 42s / ETA: 9h 41m 37s
+Save model to ./models/buildingworld_qcache_q256_stable_gpu45.pt
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 18, Loss: 0.03313748870705131 / MAE: 0.007935150526463985 / RMSE: 0.019575556740164757
+Validation Loss: 0.0327143283947584 / MAE: 0.007921621203422546 / RMSE: 0.01921812817454338
+Time: 5m 42s / ETA: 9h 35m 59s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 19, Loss: 0.03300115373345295 / MAE: 0.007891954854130745 / RMSE: 0.019482247531414032
+Validation Loss: 0.03252160325560575 / MAE: 0.00781251396983862 / RMSE: 0.01933380216360092
+Time: 5m 41s / ETA: 9h 30m 12s
+Save model to ./models/buildingworld_qcache_q256_stable_gpu45.pt
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Save epoch checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_epoch_0020.pth
+Epoch 20, Loss: 0.03278724785870363 / MAE: 0.007860014215111732 / RMSE: 0.019309034571051598
+Validation Loss: 0.031835146107724796 / MAE: 0.007565947249531746 / RMSE: 0.01885238289833069
+Time: 5m 42s / ETA: 9h 24m 30s
+Save model to ./models/buildingworld_qcache_q256_stable_gpu45.pt
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 21, Loss: 0.03228172722078406 / MAE: 0.007701079361140728 / RMSE: 0.01902635581791401
+Validation Loss: 0.03296505066463304 / MAE: 0.007891148328781128 / RMSE: 0.01954023353755474
+Time: 5m 42s / ETA: 9h 18m 48s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 22, Loss: 0.031996233575507925 / MAE: 0.007609797175973654 / RMSE: 0.018916470929980278
+Validation Loss: 0.03180353819722166 / MAE: 0.007592369336634874 / RMSE: 0.01896781101822853
+Time: 5m 41s / ETA: 9h 13m 5s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 23, Loss: 0.03182505574536918 / MAE: 0.007576827425509691 / RMSE: 0.018790166825056076
+Validation Loss: 0.03252306969584128 / MAE: 0.007800559513270855 / RMSE: 0.01898781582713127
+Time: 5m 41s / ETA: 9h 7m 21s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 24, Loss: 0.03159331391698885 / MAE: 0.0075038643553853035 / RMSE: 0.01869855262339115
+Validation Loss: 0.03131571543548477 / MAE: 0.0075184316374361515 / RMSE: 0.018435655161738396
+Time: 5m 41s / ETA: 9h 1m 36s
+Save model to ./models/buildingworld_qcache_q256_stable_gpu45.pt
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Save epoch checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_epoch_0025.pth
+Epoch 25, Loss: 0.031521867849302145 / MAE: 0.0074752215296030045 / RMSE: 0.01867620274424553
+Validation Loss: 0.03514308351409479 / MAE: 0.008129988797008991 / RMSE: 0.020203791558742523
+Time: 5m 42s / ETA: 8h 55m 54s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 26, Loss: 0.03136334222415058 / MAE: 0.007427056320011616 / RMSE: 0.01858583278954029
+Validation Loss: 0.030835559093070296 / MAE: 0.007198498584330082 / RMSE: 0.018499705940485
+Time: 5m 41s / ETA: 8h 50m 11s
+Save model to ./models/buildingworld_qcache_q256_stable_gpu45.pt
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 27, Loss: 0.03100101121625246 / MAE: 0.0073295352049171925 / RMSE: 0.018387658521533012
+Validation Loss: 0.03341675481313175 / MAE: 0.008054748177528381 / RMSE: 0.019449109211564064
+Time: 5m 41s / ETA: 8h 44m 27s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 28, Loss: 0.030703836502587074 / MAE: 0.007267215754836798 / RMSE: 0.018190136179327965
+Validation Loss: 0.030170612534541216 / MAE: 0.0071464767679572105 / RMSE: 0.018031571060419083
+Time: 5m 41s / ETA: 8h 38m 44s
+Save model to ./models/buildingworld_qcache_q256_stable_gpu45.pt
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 29, Loss: 0.030455350857788617 / MAE: 0.007179633714258671 / RMSE: 0.018106522038578987
+Validation Loss: 0.030943734071418778 / MAE: 0.007486797869205475 / RMSE: 0.017981186509132385
+Time: 5m 42s / ETA: 8h 33m 2s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Save epoch checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_epoch_0030.pth
+Epoch 30, Loss: 0.0304604365602231 / MAE: 0.007189741358160973 / RMSE: 0.018065327778458595
+Validation Loss: 0.03133500024621586 / MAE: 0.007418788969516754 / RMSE: 0.018773436546325684
+Time: 5m 41s / ETA: 8h 27m 19s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 31, Loss: 0.0303258349408088 / MAE: 0.007148298434913158 / RMSE: 0.01798197813332081
+Validation Loss: 0.031004923660876493 / MAE: 0.007435754872858524 / RMSE: 0.01843186281621456
+Time: 5m 40s / ETA: 8h 21m 34s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 32, Loss: 0.030141069272220933 / MAE: 0.007076185662299395 / RMSE: 0.01791456714272499
+Validation Loss: 0.030974521155937303 / MAE: 0.007256875745952129 / RMSE: 0.018201952800154686
+Time: 5m 41s / ETA: 8h 15m 51s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 33, Loss: 0.030259957100852046 / MAE: 0.007098701782524586 / RMSE: 0.01799294538795948
+Validation Loss: 0.031118546433555966 / MAE: 0.007049201056361198 / RMSE: 0.019328422844409943
+Time: 5m 41s / ETA: 8h 10m 7s
+Save model to ./models/buildingworld_qcache_q256_stable_gpu45.pt
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 34, Loss: 0.030104592687157553 / MAE: 0.007060499396175146 / RMSE: 0.01790264993906021
+Validation Loss: 0.02985971696782314 / MAE: 0.006846982520073652 / RMSE: 0.01807131990790367
+Time: 5m 41s / ETA: 8h 4m 24s
+Save model to ./models/buildingworld_qcache_q256_stable_gpu45.pt
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Save epoch checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_epoch_0035.pth
+Epoch 35, Loss: 0.02984151569316891 / MAE: 0.006983794737607241 / RMSE: 0.01773335039615631
+Validation Loss: 0.02983088188672138 / MAE: 0.006933504715561867 / RMSE: 0.017932027578353882
+Time: 5m 41s / ETA: 7h 58m 41s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 36, Loss: 0.029616904217220078 / MAE: 0.006936957128345966 / RMSE: 0.01759437844157219
+Validation Loss: 0.029815442481239556 / MAE: 0.00689582247287035 / RMSE: 0.018086444586515427
+Time: 5m 41s / ETA: 7h 52m 59s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 37, Loss: 0.029361724678957268 / MAE: 0.00684645539149642 / RMSE: 0.017481008544564247
+Validation Loss: 0.030704829591748015 / MAE: 0.007054410874843597 / RMSE: 0.018894260749220848
+Time: 5m 41s / ETA: 7h 47m 16s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 38, Loss: 0.02996149237265109 / MAE: 0.007019050419330597 / RMSE: 0.017813583835959435
+Validation Loss: 0.030457544818664098 / MAE: 0.0071152024902403355 / RMSE: 0.01818501017987728
+Time: 5m 41s / ETA: 7h 41m 33s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 39, Loss: 0.02938089056765006 / MAE: 0.006845551077276468 / RMSE: 0.017477352172136307
+Validation Loss: 0.028967799164421548 / MAE: 0.00675944471731782 / RMSE: 0.01744866371154785
+Time: 5m 40s / ETA: 7h 35m 49s
+Save model to ./models/buildingworld_qcache_q256_stable_gpu45.pt
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Save epoch checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_epoch_0040.pth
+Epoch 40, Loss: 0.02913417833887642 / MAE: 0.006793825421482325 / RMSE: 0.017324259504675865
+Validation Loss: 0.028798428401821903 / MAE: 0.006700429599732161 / RMSE: 0.017218180000782013
+Time: 5m 41s / ETA: 7h 30m 5s
+Save model to ./models/buildingworld_qcache_q256_stable_gpu45.pt
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 41, Loss: 0.029190334083841564 / MAE: 0.006801614072173834 / RMSE: 0.01738165318965912
+Validation Loss: 0.02994890538685619 / MAE: 0.0068551343865692616 / RMSE: 0.01831454038619995
+Time: 5m 40s / ETA: 7h 24m 21s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 42, Loss: 0.02899760629615283 / MAE: 0.006743357516825199 / RMSE: 0.017265254631638527
+Validation Loss: 0.029057028434761947 / MAE: 0.00671164458617568 / RMSE: 0.01740701124072075
+Time: 5m 41s / ETA: 7h 18m 38s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 43, Loss: 0.029206111840589685 / MAE: 0.006787275895476341 / RMSE: 0.017431290820240974
+Validation Loss: 0.030012968789601427 / MAE: 0.006943690124899149 / RMSE: 0.01808452047407627
+Time: 5m 40s / ETA: 7h 12m 55s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 44, Loss: 0.028870912840739966 / MAE: 0.00670646270737052 / RMSE: 0.017187587916851044
+Validation Loss: 0.02837130201932039 / MAE: 0.006569761782884598 / RMSE: 0.017045918852090836
+Time: 5m 40s / ETA: 7h 7m 10s
+Save model to ./models/buildingworld_qcache_q256_stable_gpu45.pt
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Save epoch checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_epoch_0045.pth
+Epoch 45, Loss: 0.02865809949968864 / MAE: 0.006649770308285952 / RMSE: 0.01705460622906685
+Validation Loss: 0.029526437299566433 / MAE: 0.006816868204623461 / RMSE: 0.01795056276023388
+Time: 5m 40s / ETA: 7h 1m 27s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 46, Loss: 0.02881442720874538 / MAE: 0.006673389580100775 / RMSE: 0.01721256971359253
+Validation Loss: 0.028858843002938204 / MAE: 0.006636612117290497 / RMSE: 0.01751893013715744
+Time: 5m 40s / ETA: 6h 55m 44s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 47, Loss: 0.02874945760840529 / MAE: 0.0066599007695913315 / RMSE: 0.017148718237876892
+Validation Loss: 0.028585422810466287 / MAE: 0.00657229358330369 / RMSE: 0.017312314361333847
+Time: 5m 41s / ETA: 6h 50m 1s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 48, Loss: 0.028560827543032567 / MAE: 0.006625398527830839 / RMSE: 0.017008233815431595
+Validation Loss: 0.0297690431268782 / MAE: 0.0068208822049200535 / RMSE: 0.01812032051384449
+Time: 5m 40s / ETA: 6h 44m 17s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 49, Loss: 0.028622633110593865 / MAE: 0.006635921075940132 / RMSE: 0.017075225710868835
+Validation Loss: 0.029227469075201656 / MAE: 0.0067716618068516254 / RMSE: 0.01780700869858265
+Time: 5m 40s / ETA: 6h 38m 35s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Save epoch checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_epoch_0050.pth
+Epoch 50, Loss: 0.028527322801789944 / MAE: 0.006602284498512745 / RMSE: 0.017027107998728752
+Validation Loss: 0.028569528318623184 / MAE: 0.006552941631525755 / RMSE: 0.01726403832435608
+Time: 5m 42s / ETA: 6h 32m 55s
+Save model to ./models/buildingworld_qcache_q256_stable_gpu45.pt
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 51, Loss: 0.028431987915980332 / MAE: 0.0065900045447051525 / RMSE: 0.016942424699664116
+Validation Loss: 0.028469258747558172 / MAE: 0.006496827583760023 / RMSE: 0.017200585454702377
+Time: 5m 47s / ETA: 6h 27m 21s
+Save model to ./models/buildingworld_qcache_q256_stable_gpu45.pt
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 52, Loss: 0.028442767249625682 / MAE: 0.006566301919519901 / RMSE: 0.016997309401631355
+Validation Loss: 0.029211120776198394 / MAE: 0.00670796912163496 / RMSE: 0.01764453947544098
+Time: 5m 45s / ETA: 6h 21m 45s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 53, Loss: 0.02827626170928661 / MAE: 0.006529271136969328 / RMSE: 0.0168862733989954
+Validation Loss: 0.02910462622452042 / MAE: 0.006626345682889223 / RMSE: 0.017786383628845215
+Time: 5m 41s / ETA: 6h 16m 2s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 54, Loss: 0.028378884018388784 / MAE: 0.006553350482136011 / RMSE: 0.016956781968474388
+Validation Loss: 0.028847228872295162 / MAE: 0.0067138331942260265 / RMSE: 0.017191678285598755
+Time: 5m 41s / ETA: 6h 10m 20s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Save epoch checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_epoch_0055.pth
+Epoch 55, Loss: 0.02832179157626164 / MAE: 0.00653747608885169 / RMSE: 0.01690308190882206
+Validation Loss: 0.029424611877466596 / MAE: 0.006784127559512854 / RMSE: 0.017907805740833282
+Time: 5m 44s / ETA: 6h 4m 41s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 56, Loss: 0.028118949058316235 / MAE: 0.0064689298160374165 / RMSE: 0.01680666022002697
+Validation Loss: 0.028344033028789427 / MAE: 0.006387164816260338 / RMSE: 0.01738322712481022
+Time: 5m 44s / ETA: 5h 59m 2s
+Save model to ./models/buildingworld_qcache_q256_stable_gpu45.pt
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 57, Loss: 0.027959153700270238 / MAE: 0.00644490122795105 / RMSE: 0.01666991412639618
+Validation Loss: 0.028263028131822354 / MAE: 0.006525162607431412 / RMSE: 0.017092471942305565
+Time: 5m 45s / ETA: 5h 53m 24s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 58, Loss: 0.0279533124965685 / MAE: 0.006429592613130808 / RMSE: 0.016708239912986755
+Validation Loss: 0.02835929991313664 / MAE: 0.006432593800127506 / RMSE: 0.017331337556242943
+Time: 5m 43s / ETA: 5h 47m 43s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 59, Loss: 0.027920113685191598 / MAE: 0.006427747197449207 / RMSE: 0.016688836738467216
+Validation Loss: 0.029186394384065256 / MAE: 0.006674746982753277 / RMSE: 0.01794583909213543
+Time: 5m 48s / ETA: 5h 42m 7s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Save epoch checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_epoch_0060.pth
+Epoch 60, Loss: 0.027877347668800956 / MAE: 0.006396504584699869 / RMSE: 0.016659226268529892
+Validation Loss: 0.02831799236847354 / MAE: 0.006417579483240843 / RMSE: 0.017377950251102448
+Time: 5m 44s / ETA: 5h 36m 28s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 61, Loss: 0.027864453968141085 / MAE: 0.0064023626036942005 / RMSE: 0.016634518280625343
+Validation Loss: 0.027973487251880282 / MAE: 0.006355784833431244 / RMSE: 0.0170444268733263
+Time: 5m 41s / ETA: 5h 30m 45s
+Save model to ./models/buildingworld_qcache_q256_stable_gpu45.pt
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 62, Loss: 0.027744047800758086 / MAE: 0.006379696540534496 / RMSE: 0.016563938930630684
+Validation Loss: 0.02806882975870662 / MAE: 0.0063916537910699844 / RMSE: 0.01706828363239765
+Time: 5m 45s / ETA: 5h 25m 5s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 63, Loss: 0.027600721630564578 / MAE: 0.006336159538477659 / RMSE: 0.016511807218194008
+Validation Loss: 0.027937731179131817 / MAE: 0.006347107235342264 / RMSE: 0.017036249861121178
+Time: 5m 42s / ETA: 5h 19m 23s
+Save model to ./models/buildingworld_qcache_q256_stable_gpu45.pt
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 64, Loss: 0.02757752586645019 / MAE: 0.006324976682662964 / RMSE: 0.01648801565170288
+Validation Loss: 0.029400058941135416 / MAE: 0.006737714633345604 / RMSE: 0.017809530720114708
+Time: 5m 41s / ETA: 5h 13m 41s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Save epoch checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_epoch_0065.pth
+Epoch 65, Loss: 0.027603387422730538 / MAE: 0.006342676933854818 / RMSE: 0.016487078741192818
+Validation Loss: 0.028010391887140343 / MAE: 0.006274736952036619 / RMSE: 0.01743488386273384
+Time: 5m 41s / ETA: 5h 7m 58s
+Save model to ./models/buildingworld_qcache_q256_stable_gpu45.pt
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 66, Loss: 0.027492994319547527 / MAE: 0.006313384976238012 / RMSE: 0.016412097960710526
+Validation Loss: 0.028035199399767518 / MAE: 0.006307999603450298 / RMSE: 0.017674600705504417
+Time: 5m 40s / ETA: 5h 2m 14s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 67, Loss: 0.02776869037235109 / MAE: 0.006357871927320957 / RMSE: 0.016628500074148178
+Validation Loss: 0.028787638429422162 / MAE: 0.00640446599572897 / RMSE: 0.017869215458631516
+Time: 5m 40s / ETA: 4h 56m 31s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 68, Loss: 0.027332522655789195 / MAE: 0.00626735994592309 / RMSE: 0.016327576711773872
+Validation Loss: 0.02782275504926938 / MAE: 0.006294541992247105 / RMSE: 0.016943015158176422
+Time: 5m 41s / ETA: 4h 50m 48s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 69, Loss: 0.027290188019312215 / MAE: 0.006258856039494276 / RMSE: 0.016289860010147095
+Validation Loss: 0.02975420897631868 / MAE: 0.006664942018687725 / RMSE: 0.017908334732055664
+Time: 5m 42s / ETA: 4h 45m 6s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Save epoch checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_epoch_0070.pth
+Epoch 70, Loss: 0.027369240552687926 / MAE: 0.006263927556574345 / RMSE: 0.016366783529520035
+Validation Loss: 0.027497283605902947 / MAE: 0.0061324709095060825 / RMSE: 0.01682088151574135
+Time: 5m 40s / ETA: 4h 39m 23s
+Save model to ./models/buildingworld_qcache_q256_stable_gpu45.pt
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 71, Loss: 0.027485252994335543 / MAE: 0.00629583140835166 / RMSE: 0.016431255266070366
+Validation Loss: 0.027810297684795614 / MAE: 0.0062025063671171665 / RMSE: 0.017481941729784012
+Time: 5m 41s / ETA: 4h 33m 41s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 72, Loss: 0.027099006990935863 / MAE: 0.006192727945744991 / RMSE: 0.016194043681025505
+Validation Loss: 0.027858824545516445 / MAE: 0.0062625533901154995 / RMSE: 0.017113763839006424
+Time: 5m 42s / ETA: 4h 27m 58s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 73, Loss: 0.027558877116855306 / MAE: 0.006297699175775051 / RMSE: 0.01651005819439888
+Validation Loss: 0.027530781940767236 / MAE: 0.006207386497408152 / RMSE: 0.016785914078354836
+Time: 5m 41s / ETA: 4h 22m 16s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 74, Loss: 0.0271756856474459 / MAE: 0.006217398680746555 / RMSE: 0.01626718044281006
+Validation Loss: 0.0282781312145763 / MAE: 0.006418518256396055 / RMSE: 0.01732846535742283
+Time: 5m 41s / ETA: 4h 16m 34s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Save epoch checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_epoch_0075.pth
+Epoch 75, Loss: 0.02721956811847184 / MAE: 0.006211892701685429 / RMSE: 0.016315141692757607
+Validation Loss: 0.027297018909180935 / MAE: 0.006139686796814203 / RMSE: 0.016854962334036827
+Time: 5m 41s / ETA: 4h 10m 51s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 76, Loss: 0.02700064685873558 / MAE: 0.006171229761093855 / RMSE: 0.01613801345229149
+Validation Loss: 0.02742834880962495 / MAE: 0.006151851266622543 / RMSE: 0.016879143193364143
+Time: 5m 41s / ETA: 4h 5m 9s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 77, Loss: 0.026882267882137007 / MAE: 0.006145453080534935 / RMSE: 0.016063561663031578
+Validation Loss: 0.02774977316856244 / MAE: 0.006250438280403614 / RMSE: 0.01689794845879078
+Time: 5m 40s / ETA: 3h 59m 26s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 78, Loss: 0.027261879998331854 / MAE: 0.0062303743325173855 / RMSE: 0.016317712143063545
+Validation Loss: 0.02729981845519012 / MAE: 0.006182925775647163 / RMSE: 0.016390211880207062
+Time: 5m 41s / ETA: 3h 53m 43s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 79, Loss: 0.02688839575175341 / MAE: 0.006139947567135096 / RMSE: 0.016072336584329605
+Validation Loss: 0.02842058554111519 / MAE: 0.006394919939339161 / RMSE: 0.017500976100564003
+Time: 5m 41s / ETA: 3h 48m 1s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Save epoch checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_epoch_0080.pth
+Epoch 80, Loss: 0.02693725955607388 / MAE: 0.006155822891741991 / RMSE: 0.016110451892018318
+Validation Loss: 0.028194301976228867 / MAE: 0.006230405066162348 / RMSE: 0.01727147400379181
+Time: 5m 41s / ETA: 3h 42m 19s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 81, Loss: 0.026934433211442597 / MAE: 0.00614562351256609 / RMSE: 0.0161272082477808
+Validation Loss: 0.027268936933507616 / MAE: 0.0060979872941970825 / RMSE: 0.016643090173602104
+Time: 5m 41s / ETA: 3h 36m 36s
+Save model to ./models/buildingworld_qcache_q256_stable_gpu45.pt
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 82, Loss: 0.026818657755148956 / MAE: 0.006124693900346756 / RMSE: 0.01604980044066906
+Validation Loss: 0.027710672334892324 / MAE: 0.006266733631491661 / RMSE: 0.016979079693555832
+Time: 5m 41s / ETA: 3h 30m 54s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 83, Loss: 0.02699641869218224 / MAE: 0.00616616103798151 / RMSE: 0.016149915754795074
+Validation Loss: 0.02748831375902319 / MAE: 0.006088061723858118 / RMSE: 0.017279740422964096
+Time: 5m 41s / ETA: 3h 25m 12s
+Save model to ./models/buildingworld_qcache_q256_stable_gpu45.pt
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 84, Loss: 0.02685749250742393 / MAE: 0.0061258249916136265 / RMSE: 0.016076747328042984
+Validation Loss: 0.02715538127847321 / MAE: 0.006115080788731575 / RMSE: 0.01653020828962326
+Time: 5m 41s / ETA: 3h 19m 29s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Save epoch checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_epoch_0085.pth
+Epoch 85, Loss: 0.02673742681697351 / MAE: 0.0060890307649970055 / RMSE: 0.016038110479712486
+Validation Loss: 0.027469008265484377 / MAE: 0.0061278878711164 / RMSE: 0.016916422173380852
+Time: 5m 41s / ETA: 3h 13m 47s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 86, Loss: 0.026822358303902755 / MAE: 0.006107221823185682 / RMSE: 0.0160868838429451
+Validation Loss: 0.02742203903078447 / MAE: 0.006175339221954346 / RMSE: 0.016779480502009392
+Time: 5m 41s / ETA: 3h 8m 5s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 87, Loss: 0.026790907456430983 / MAE: 0.006105876062065363 / RMSE: 0.01606893353164196
+Validation Loss: 0.027315762686718363 / MAE: 0.0061347284354269505 / RMSE: 0.01671888306736946
+Time: 5m 41s / ETA: 3h 2m 23s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 88, Loss: 0.02650519636163092 / MAE: 0.006039400584995747 / RMSE: 0.015866847708821297
+Validation Loss: 0.026952034618186644 / MAE: 0.006133423186838627 / RMSE: 0.016184380277991295
+Time: 5m 41s / ETA: 2h 56m 40s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 89, Loss: 0.0267351756746419 / MAE: 0.006086564622819424 / RMSE: 0.016015153378248215
+Validation Loss: 0.027616074896174923 / MAE: 0.00618152366951108 / RMSE: 0.01701265014708042
+Time: 5m 41s / ETA: 2h 50m 58s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Save epoch checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_epoch_0090.pth
+Epoch 90, Loss: 0.026544423500128287 / MAE: 0.006040547974407673 / RMSE: 0.01589365303516388
+Validation Loss: 0.027261513835587142 / MAE: 0.0060775368474423885 / RMSE: 0.016849400475621223
+Time: 5m 41s / ETA: 2h 45m 16s
+Save model to ./models/buildingworld_qcache_q256_stable_gpu45.pt
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 91, Loss: 0.02657747235517377 / MAE: 0.006034003105014563 / RMSE: 0.0159477386623621
+Validation Loss: 0.027109780624340732 / MAE: 0.00599818117916584 / RMSE: 0.01684504933655262
+Time: 5m 41s / ETA: 2h 39m 34s
+Save model to ./models/buildingworld_qcache_q256_stable_gpu45.pt
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 92, Loss: 0.026468494782260318 / MAE: 0.006021827459335327 / RMSE: 0.015843193978071213
+Validation Loss: 0.027595375355414887 / MAE: 0.006212754640728235 / RMSE: 0.016427023336291313
+Time: 5m 41s / ETA: 2h 33m 51s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 93, Loss: 0.026642028497622792 / MAE: 0.006057036574929953 / RMSE: 0.01597299613058567
+Validation Loss: 0.026877442035141846 / MAE: 0.006035055965185165 / RMSE: 0.016322899609804153
+Time: 5m 41s / ETA: 2h 28m 9s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 94, Loss: 0.02628625035934784 / MAE: 0.0059779430739581585 / RMSE: 0.01574869267642498
+Validation Loss: 0.027313290241732003 / MAE: 0.006131111644208431 / RMSE: 0.016800502315163612
+Time: 5m 41s / ETA: 2h 22m 27s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Save epoch checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_epoch_0095.pth
+Epoch 95, Loss: 0.02645340334269337 / MAE: 0.006012177560478449 / RMSE: 0.015872327610850334
+Validation Loss: 0.026907632317109496 / MAE: 0.0060266973450779915 / RMSE: 0.016494080424308777
+Time: 5m 41s / ETA: 2h 16m 45s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 96, Loss: 0.026459297463300092 / MAE: 0.006010698154568672 / RMSE: 0.015867985785007477
+Validation Loss: 0.027064573976767682 / MAE: 0.00602125795558095 / RMSE: 0.01676410622894764
+Time: 5m 41s / ETA: 2h 11m 3s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 97, Loss: 0.026369747863288502 / MAE: 0.00599724380299449 / RMSE: 0.015800975263118744
+Validation Loss: 0.02767046470722321 / MAE: 0.006258620880544186 / RMSE: 0.01667187176644802
+Time: 5m 40s / ETA: 2h 5m 21s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 98, Loss: 0.026257284861850666 / MAE: 0.005963472183793783 / RMSE: 0.015726646408438683
+Validation Loss: 0.02673201710879408 / MAE: 0.005983185488730669 / RMSE: 0.016455763950943947
+Time: 5m 40s / ETA: 1h 59m 39s
+Save model to ./models/buildingworld_qcache_q256_stable_gpu45.pt
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 99, Loss: 0.02656412930474504 / MAE: 0.006026489660143852 / RMSE: 0.01595555990934372
+Validation Loss: 0.027047977396794612 / MAE: 0.0059846085496246815 / RMSE: 0.01686295121908188
+Time: 5m 41s / ETA: 1h 53m 57s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Save epoch checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_epoch_0100.pth
+Epoch 100, Loss: 0.02629396973246195 / MAE: 0.005966787692159414 / RMSE: 0.015775155276060104
+Validation Loss: 0.028330846183543836 / MAE: 0.006312395446002483 / RMSE: 0.017396898940205574
+Time: 5m 41s / ETA: 1h 48m 15s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 101, Loss: 0.02620246716615561 / MAE: 0.005946552846580744 / RMSE: 0.015696506947278976
+Validation Loss: 0.02911572162227163 / MAE: 0.006282282527536154 / RMSE: 0.01836661994457245
+Time: 5m 41s / ETA: 1h 42m 33s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 102, Loss: 0.026482148920285494 / MAE: 0.006006673444062471 / RMSE: 0.015916133299469948
+Validation Loss: 0.026858017709411736 / MAE: 0.006060706917196512 / RMSE: 0.016118403524160385
+Time: 5m 41s / ETA: 1h 36m 51s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 103, Loss: 0.026081965329895644 / MAE: 0.005924796685576439 / RMSE: 0.01563117653131485
+Validation Loss: 0.02770882443490412 / MAE: 0.006316459737718105 / RMSE: 0.01687549613416195
+Time: 5m 41s / ETA: 1h 31m 9s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 104, Loss: 0.02636009046542899 / MAE: 0.005978062283247709 / RMSE: 0.01582571305334568
+Validation Loss: 0.027132186417941226 / MAE: 0.006078846286982298 / RMSE: 0.01687975600361824
+Time: 5m 41s / ETA: 1h 25m 27s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Save epoch checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_epoch_0105.pth
+Epoch 105, Loss: 0.026021708725782404 / MAE: 0.0058952816762030125 / RMSE: 0.01560171041637659
+Validation Loss: 0.02695009101225638 / MAE: 0.006037401966750622 / RMSE: 0.016381774097681046
+Time: 5m 41s / ETA: 1h 19m 45s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 106, Loss: 0.02613599478774541 / MAE: 0.005930731073021889 / RMSE: 0.015682701021432877
+Validation Loss: 0.027438344060482154 / MAE: 0.006157172843813896 / RMSE: 0.016958748921751976
+Time: 5m 41s / ETA: 1h 14m 4s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 107, Loss: 0.026100013970275348 / MAE: 0.0059149498119950294 / RMSE: 0.015666335821151733
+Validation Loss: 0.02664160971722835 / MAE: 0.005894665606319904 / RMSE: 0.01655830256640911
+Time: 5m 41s / ETA: 1h 8m 22s
+Save model to ./models/buildingworld_qcache_q256_stable_gpu45.pt
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 108, Loss: 0.02604569250664969 / MAE: 0.005901021417230368 / RMSE: 0.015624561347067356
+Validation Loss: 0.02689060010430295 / MAE: 0.005945500917732716 / RMSE: 0.016780484467744827
+Time: 5m 41s / ETA: 1h 2m 40s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 109, Loss: 0.026010687934996505 / MAE: 0.005894893780350685 / RMSE: 0.015592571347951889
+Validation Loss: 0.028272344508766586 / MAE: 0.006309656426310539 / RMSE: 0.01721007749438286
+Time: 5m 40s / ETA: 56m 58s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Save epoch checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_epoch_0110.pth
+Epoch 110, Loss: 0.02607382455234403 / MAE: 0.005914611276239157 / RMSE: 0.015622836537659168
+Validation Loss: 0.026520047096091813 / MAE: 0.005897401832044125 / RMSE: 0.016428852453827858
+Time: 5m 40s / ETA: 51m 16s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 111, Loss: 0.025961683405907137 / MAE: 0.005887127015739679 / RMSE: 0.015565252862870693
+Validation Loss: 0.026844172729289198 / MAE: 0.005954644177109003 / RMSE: 0.016584303230047226
+Time: 5m 41s / ETA: 45m 34s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 112, Loss: 0.02606307831818479 / MAE: 0.005898675415664911 / RMSE: 0.01565873622894287
+Validation Loss: 0.02818737216856732 / MAE: 0.006530172191560268 / RMSE: 0.01687861979007721
+Time: 5m 41s / ETA: 39m 52s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 113, Loss: 0.025853491694528358 / MAE: 0.005858052521944046 / RMSE: 0.015506613068282604
+Validation Loss: 0.026783007239076402 / MAE: 0.006067577749490738 / RMSE: 0.016140244901180267
+Time: 5m 41s / ETA: 34m 10s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 114, Loss: 0.0260504784634114 / MAE: 0.005902830511331558 / RMSE: 0.015622466802597046
+Validation Loss: 0.026775029874698857 / MAE: 0.005951847415417433 / RMSE: 0.0163628738373518
+Time: 5m 41s / ETA: 28m 28s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Save epoch checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_epoch_0115.pth
+Epoch 115, Loss: 0.02576399436598118 / MAE: 0.005825248546898365 / RMSE: 0.015479381196200848
+Validation Loss: 0.027145984103816325 / MAE: 0.006025309674441814 / RMSE: 0.01672576367855072
+Time: 5m 41s / ETA: 22m 47s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 116, Loss: 0.0260015152189827 / MAE: 0.005889934953302145 / RMSE: 0.015607388690114021
+Validation Loss: 0.026681526390519173 / MAE: 0.005887560546398163 / RMSE: 0.01645272597670555
+Time: 5m 41s / ETA: 17m 5s
+Save model to ./models/buildingworld_qcache_q256_stable_gpu45.pt
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 117, Loss: 0.025831491159716075 / MAE: 0.005843860097229481 / RMSE: 0.01550224144011736
+Validation Loss: 0.026690970543713534 / MAE: 0.005925940349698067 / RMSE: 0.016484040766954422
+Time: 5m 41s / ETA: 11m 23s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 118, Loss: 0.025750682110673905 / MAE: 0.005825566593557596 / RMSE: 0.01545717753469944
+Validation Loss: 0.0268479813388401 / MAE: 0.005956439301371574 / RMSE: 0.01644023321568966
+Time: 5m 42s / ETA: 5m 41s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Epoch 119, Loss: 0.025954274563741993 / MAE: 0.005879004951566458 / RMSE: 0.015585324726998806
+Validation Loss: 0.026493514300628053 / MAE: 0.005940859206020832 / RMSE: 0.016152961179614067
+Time: 5m 41s / ETA: 0s
+Save last checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pth
+Save last model state_dict to ./models/buildingworld_qcache_q256_stable_gpu45_last_model.pt
+Save epoch checkpoint to ./models/buildingworld_qcache_q256_stable_gpu45_epoch_0120.pth
