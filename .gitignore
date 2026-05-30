@@ -4,7 +4,7 @@ output/
 .DS_Store
 *.pyc
 data
-models/
+# models/ — now tracked via git-lfs (only last_model files)
 log/
 
 # Byte-compiled / optimized / DLL files

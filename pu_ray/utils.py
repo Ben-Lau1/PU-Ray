@@ -402,31 +402,40 @@ class UpsampleData(Dataset):
                     break
 
         else:
-            queries = []
-            for point in target:
-                rel_pos = reference - point.unsqueeze(0)
-                rel_dist = rel_pos.norm(dim=-1)
-                rel_vectors = rel_pos / rel_dist.unsqueeze(-1)
+            # Vectorized: batch KNN then angular isolation filter
+            # knn shape: [N, k+1, 3], indices shape: [N, k+1]
+            knn_coords_all, knn_indices_all = KNN(
+                reference, target, k + 1, include_nearest=True, device=device
+            )
+            # rel_pos[i, j] = reference[knn[i,j]] - target[i]
+            rel_pos = knn_coords_all - target.unsqueeze(1)  # [N, k+1, 3]
+            rel_dist = rel_pos.norm(dim=-1, keepdim=True).clamp(min=1e-12)  # [N, k+1, 1]
+            rel_vectors = rel_pos / rel_dist  # [N, k+1, 3]
 
-                criteria = -rel_dist
+            # neighbors 1..k (skip index 0 = self)
+            nbr_vecs = rel_vectors[:, 1:, :]  # [N, k, 3]
+            nbr_pts = knn_coords_all[:, 1:, :]  # [N, k, 3]
 
-                _, knn_indices = criteria.topk(k + 1, largest=True)
+            # dot_matrix[i, a, b] = nbr_vecs[i, a] . nbr_vecs[i, b]
+            dot_matrix = torch.bmm(nbr_vecs, nbr_vecs.transpose(1, 2))  # [N, k, k]
 
-                queries += [
-                    (point + reference[knn_indices[i]]).unsqueeze(0) / 2
-                    for i in range(1, k + 1)
-                    if torch.sum(
-                        torch.sum(
-                            rel_vectors[knn_indices[1 : i + 1]]
-                            * rel_vectors[knn_indices[i]],
-                            -1,
-                        )
-                        > math.cos(math.pi / 6)
-                    )
-                    == 1
-                ][:6]
+            cos30 = math.cos(math.pi / 6)
+            # For neighbor j, it's isolated if no earlier neighbor (0..j-1) is within 30°
+            # lower_tri_mask[a, b] = True if b < a (strictly lower triangular)
+            lower_tri = torch.tril(torch.ones(k, k, device=device, dtype=torch.bool), diagonal=-1)
+            # close[i, a, b] = dot_matrix[i, a, b] > cos30 AND b < a
+            close = (dot_matrix > cos30) & lower_tri.unsqueeze(0)  # [N, k, k]
+            # isolated[i, j] = no earlier neighbor is close to j
+            isolated = ~close.any(dim=2)  # [N, k]
 
-            queries = torch.cat(queries, 0)
+            # Limit to 6 per point: keep first 6 isolated neighbors
+            # cumulative count of isolated per point
+            cum_isolated = isolated.cumsum(dim=1)  # [N, k]
+            keep = isolated & (cum_isolated <= 6)  # [N, k]
+
+            # midpoints for kept neighbors
+            midpoints = (target.unsqueeze(1) + nbr_pts) / 2  # [N, k, 3]
+            queries = midpoints[keep]  # [M, 3]
 
         if real_scanned:
             query_pc = queries
@@ -436,7 +445,7 @@ class UpsampleData(Dataset):
                 columns=["x", "y", "z"],
             )
             query_pc = torch.tensor(
-                farthest_point_sampling(query_df, output_size - len(target))[
+                farthest_point_sampling(query_df, output_size - len(target), device=device)[
                     ["x", "y", "z"]
                 ].values
             )
@@ -597,8 +606,16 @@ def farthest_point_sampling(pc, num_sample, device="cpu"):
         ).T
     )
     np.random.shuffle(vertices)
+    # Convert torch.device or "cuda:N" to o3d device string "CUDA:N" or "CPU:0"
+    device_str = str(device)
+    if device_str.startswith("cuda"):
+        parts = device_str.split(":")
+        idx = parts[1] if len(parts) > 1 else "0"
+        o3d_device = f"CUDA:{idx}"
+    else:
+        o3d_device = "CPU:0"
     pcd = o3d.t.geometry.PointCloud(
-        o3c.Tensor(vertices, o3c.float64, o3c.Device(f"{device}:0"))
+        o3c.Tensor(vertices, o3c.float64, o3c.Device(o3d_device))
     )
     # pcd = o3d.geometry.PointCloud()
     # pcd.points = o3d.utility.Vector3dVector(vertices)
