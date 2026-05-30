@@ -4,7 +4,7 @@ output/
 .DS_Store
 *.pyc
 data
-# models/ — now tracked via git-lfs (only last_model files)
+# Selected BuildingWorld checkpoints are tracked via git-lfs.
 log/
 
 # Byte-compiled / optimized / DLL files

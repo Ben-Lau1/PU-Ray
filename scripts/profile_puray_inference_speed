@@ -1,0 +1,304 @@
+#!/usr/bin/env python3
+import argparse
+import json
+import os
+import sys
+import time
+from pathlib import Path
+from collections import OrderedDict
+
+import numpy as np
+import pandas as pd
+import torch
+from torch.utils.data import DataLoader, Dataset
+
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+
+
+def add_repo_path(repo):
+    repo = str(Path(repo).resolve())
+    if repo not in sys.path:
+        sys.path.insert(0, repo)
+
+
+class QueryCacheDataset(Dataset):
+    def __init__(self, cache_dir):
+        cache_dir = Path(cache_dir)
+        with open(cache_dir / "manifest.json", "r") as f:
+            self.manifest = json.load(f)
+        self.num_samples = int(self.manifest["num_samples"])
+        self.query_vectors = np.load(cache_dir / "query_vectors.npy", mmap_mode="r")
+        self.knn_coords = np.load(cache_dir / "knn_coords.npy", mmap_mode="r")
+        self.labels = np.load(cache_dir / "labels.npy", mmap_mode="r")
+
+    def __len__(self):
+        return self.num_samples
+
+    def __getitem__(self, index):
+        return (
+            np.array(self.query_vectors[index], dtype=np.float32, copy=True),
+            np.array(self.knn_coords[index], dtype=np.float32, copy=True),
+            np.float32(self.labels[index]),
+        )
+
+
+def load_state_dict_model(model_path, device, steps):
+    from pu_ray.models import PUray
+
+    model = PUray(device=device, steps=steps).to(device)
+    state_dict = torch.load(model_path, map_location="cpu")
+    if "model_state_dict" in state_dict:
+        state_dict = state_dict["model_state_dict"]
+
+    cleaned = OrderedDict()
+    for key, value in state_dict.items():
+        if key.startswith("module."):
+            key = key[len("module.") :]
+        cleaned[key] = value
+    model.load_state_dict(cleaned)
+    model.eval()
+    return model.double().to(device)
+
+
+def sync(device):
+    if device.type == "cuda":
+        torch.cuda.synchronize(device)
+
+
+def profile_cache(model, cache_dir, device, batch_sizes, warmup, iters, num_workers):
+    results = []
+    dataset = QueryCacheDataset(cache_dir)
+    total_params = sum(p.numel() for p in model.parameters() if p.requires_grad)
+
+    for batch_size in batch_sizes:
+        loader = DataLoader(
+            dataset,
+            batch_size=batch_size,
+            shuffle=False,
+            drop_last=True,
+            num_workers=num_workers,
+            pin_memory=device.type == "cuda",
+        )
+        batch_iter = iter(loader)
+        timings = []
+        forward_timings = []
+        samples = 0
+        mae_acc = 0.0
+        rmse_acc = 0.0
+
+        if device.type == "cuda":
+            torch.cuda.reset_peak_memory_stats(device)
+
+        with torch.no_grad():
+            for idx in range(warmup + iters):
+                try:
+                    query, knn_coords, label = next(batch_iter)
+                except StopIteration:
+                    batch_iter = iter(loader)
+                    query, knn_coords, label = next(batch_iter)
+
+                start_total = time.perf_counter()
+                query = query.double().to(device, non_blocking=True)
+                knn_coords = knn_coords.double().to(device, non_blocking=True)
+                label = label.double().to(device, non_blocking=True)
+                sync(device)
+                start_forward = time.perf_counter()
+                _, _, _, _, cumulative_depth, epsilon = model(knn_coords, query)
+                output_depth = (cumulative_depth + epsilon).squeeze()
+                sync(device)
+                end = time.perf_counter()
+
+                if idx >= warmup:
+                    total_dt = end - start_total
+                    forward_dt = end - start_forward
+                    timings.append(total_dt)
+                    forward_timings.append(forward_dt)
+                    samples += int(query.shape[0])
+                    err = (output_depth - label).float()
+                    mae_acc += torch.abs(err).mean().item()
+                    rmse_acc += torch.sqrt(torch.mean(err * err)).item()
+
+        total_time = float(np.sum(timings))
+        forward_time = float(np.sum(forward_timings))
+        peak_mem = (
+            torch.cuda.max_memory_allocated(device) / 1024**2
+            if device.type == "cuda"
+            else 0.0
+        )
+        results.append(
+            {
+                "mode": "cache_forward",
+                "parameters": total_params,
+                "cache_dir": str(cache_dir),
+                "batch_size": batch_size,
+                "iters": iters,
+                "samples": samples,
+                "total_ms_per_batch": float(np.mean(timings) * 1000),
+                "forward_ms_per_batch": float(np.mean(forward_timings) * 1000),
+                "total_samples_per_sec": samples / total_time if total_time else 0.0,
+                "forward_samples_per_sec": samples / forward_time if forward_time else 0.0,
+                "mae_mean": mae_acc / iters,
+                "rmse_mean": rmse_acc / iters,
+                "peak_cuda_mem_mib": peak_mem,
+            }
+        )
+    return results
+
+
+def profile_end_to_end(model, input_path, device, max_points, r, patch_k, query_k, num_op, batch_size, seed):
+    from pu_ray.utils import UpsampleData, farthest_point_sampling
+
+    points = np.load(input_path)[:, :3] if str(input_path).endswith(".npy") else np.loadtxt(input_path)[:, :3]
+    if max_points and len(points) > max_points:
+        rng = np.random.default_rng(seed)
+        points = points[rng.choice(len(points), size=max_points, replace=False)]
+    input_df = pd.DataFrame(points, columns=["x", "y", "z"])
+
+    fps_time = 0.0
+    if len(input_df) > max_points:
+        start = time.perf_counter()
+        input_df = farthest_point_sampling(input_df, max_points)
+        fps_time = time.perf_counter() - start
+
+    updating_pc = torch.tensor(input_df[["x", "y", "z"]].values).double()
+    output_size = len(input_df) * r
+
+    if device.type == "cuda":
+        torch.cuda.reset_peak_memory_stats(device)
+
+    start_build = time.perf_counter()
+    pc_data = UpsampleData(
+        updating_pc,
+        patch_k=patch_k,
+        query_k=query_k,
+        output_size=output_size,
+        device=device,
+        num_op=num_op,
+        real_scanned=False,
+        seed=seed,
+    )
+    sync(device)
+    build_time = time.perf_counter() - start_build
+
+    data_loader = DataLoader(
+        pc_data,
+        num_workers=0,
+        batch_size=batch_size,
+        shuffle=False,
+        drop_last=False,
+    )
+    inference_time = 0.0
+    total_batches = 0
+    produced = 0
+    start_forward_wall = time.perf_counter()
+    with torch.no_grad():
+        for query, knn_coords, op_pos, scaling_factor in data_loader:
+            start = time.perf_counter()
+            _, _, _, _, cumulative_depth, epsilon = model(knn_coords, query.to(device))
+            output_coords = query * (cumulative_depth + epsilon)
+            output_coords = output_coords * scaling_factor.squeeze(1)
+            output_coords += op_pos
+            sync(device)
+            inference_time += time.perf_counter() - start
+            produced += int(output_coords.shape[0])
+            total_batches += 1
+    forward_wall_time = time.perf_counter() - start_forward_wall
+    peak_mem = (
+        torch.cuda.max_memory_allocated(device) / 1024**2
+        if device.type == "cuda"
+        else 0.0
+    )
+    return {
+        "mode": "upsample_pipeline_subset",
+        "input_path": str(input_path),
+        "input_points": int(len(input_df)),
+        "target_output_points": int(output_size),
+        "queries": int(len(pc_data)),
+        "produced_points": int(produced),
+        "batch_size": int(batch_size),
+        "batches": int(total_batches),
+        "r": int(r),
+        "patch_k": int(patch_k),
+        "query_k": int(query_k),
+        "num_op": int(num_op),
+        "fps_seconds": fps_time,
+        "query_build_seconds": build_time,
+        "model_forward_seconds": inference_time,
+        "forward_loop_wall_seconds": forward_wall_time,
+        "queries_per_sec_forward": produced / inference_time if inference_time else 0.0,
+        "queries_per_sec_end_to_end": produced / (build_time + forward_wall_time) if build_time + forward_wall_time else 0.0,
+        "peak_cuda_mem_mib": peak_mem,
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--repo", default=str(REPO_ROOT))
+    parser.add_argument("--model-path", required=True)
+    parser.add_argument("--cache-dir", required=True)
+    parser.add_argument("--input", required=True)
+    parser.add_argument("--device", default="cuda")
+    parser.add_argument("--marching-steps", type=int, default=6)
+    parser.add_argument("--batch-sizes", default="1024,2048,4096,8192,16384")
+    parser.add_argument("--warmup", type=int, default=5)
+    parser.add_argument("--iters", type=int, default=20)
+    parser.add_argument("--num-workers", type=int, default=0)
+    parser.add_argument("--max-points", type=int, default=2048)
+    parser.add_argument("--r", type=int, default=16)
+    parser.add_argument("--patch-k", type=int, default=16)
+    parser.add_argument("--query-k", type=int, default=16)
+    parser.add_argument("--num-op", type=int, default=128)
+    parser.add_argument("--batch-size", type=int, default=8192)
+    parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--output-json")
+    args = parser.parse_args()
+
+    add_repo_path(args.repo)
+    device = torch.device(args.device if torch.cuda.is_available() else "cpu")
+    torch.manual_seed(args.seed)
+    np.random.seed(args.seed)
+    if device.type == "cuda":
+        torch.cuda.manual_seed(args.seed)
+        torch.backends.cudnn.benchmark = True
+
+    model = load_state_dict_model(args.model_path, device, args.marching_steps)
+    batch_sizes = [int(x) for x in args.batch_sizes.split(",") if x.strip()]
+
+    results = {
+        "device": str(device),
+        "cuda_name": torch.cuda.get_device_name(device) if device.type == "cuda" else "cpu",
+        "model_path": str(args.model_path),
+        "cache_profiles": profile_cache(
+            model,
+            args.cache_dir,
+            device,
+            batch_sizes,
+            args.warmup,
+            args.iters,
+            args.num_workers,
+        ),
+        "pipeline_profile": profile_end_to_end(
+            model,
+            args.input,
+            device,
+            args.max_points,
+            args.r,
+            args.patch_k,
+            args.query_k,
+            args.num_op,
+            args.batch_size,
+            args.seed,
+        ),
+    }
+
+    text = json.dumps(results, indent=2)
+    print(text)
+    if args.output_json:
+        Path(args.output_json).parent.mkdir(parents=True, exist_ok=True)
+        with open(args.output_json, "w") as f:
+            f.write(text + "\n")
+
+
+if __name__ == "__main__":
+    main()
